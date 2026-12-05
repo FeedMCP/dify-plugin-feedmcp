@@ -1,30 +1,28 @@
-# dify-plugin-feedmcp
+# FeedMCP Dify Plugin
 
-**Dify 官方规范工具插件：在 Dify Workflow 与 Agent 中用一把 FeedMCP Key 接入小红书（含蒲公英）、抖音（含星图与巨量算数）、微信公众号/视频号/搜一搜、微博、B站、知乎、快手以及 TikTok、YouTube、X、Instagram、Reddit 等 21 个平台 193 个公开数据接口。**
+Official Dify 1.0+ tool plugin for **FeedMCP** — query read-only public social media, creator marketing, ad library, and search trend data across **21 global and Chinese platforms (193 endpoints)** with a single API key.
 
-> [中文完整说明](./readme/README_zh_Hans.md) · [官网文档](https://feedmcp.com/zh/?utm_source=dify) · [获取 API Key（送 $0.10 试用额度）](https://feedmcp.com/console/keys/?utm_source=dify)
+> [简体中文文档](./readme/README_zh_Hans.md) · [Documentation](https://feedmcp.com/docs/?utm_source=dify) · [Get an API Key ($0.10 free trial)](https://feedmcp.com/console/keys/?utm_source=dify) · [Source Repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
 
-## Highlights
+## Features
 
-- **17 Ready-to-Use Tools**: Includes free `find_endpoint` catalog search, universal `call_endpoint` (all 193 endpoints), plus dedicated tools for Xiaohongshu (+ PGY), Douyin (+ Xingtu & Ocean Engine Index), WeChat Official Accounts, WeChat Channels, and YouTube Transcripts.
-- **Zero Platform Logins or Cookies**: Read-only public data returned in one normalized JSON envelope.
-- **Transparent Pay-Per-Call**: Starts at `$0.0003/call`; failed upstream calls are never charged. New accounts get `$0.10` free trial credit (no card).
+- **17 Ready-to-Use Tools**:
+  - **Free discovery**: `find_endpoint` searches all 193 endpoints and per-call USD prices by natural-language query.
+  - **Universal caller**: `call_endpoint` invokes any of the 193 FeedMCP endpoints by dotted ID with JSON parameters and optional `max_price` guardrails.
+  - **Dedicated platform tools**: Xiaohongshu (RedNote) notes/comments/PGY creators & keyword metrics, Douyin videos/comments/trends/Xingtu rates/Ocean Engine Index, WeChat Official Accounts articles/full text/read & like stats, WeChat Channels search, and YouTube transcripts.
+- **No Platform Account Logins or Cookies**: Read-only public data returned in a uniform JSON envelope (`data`, `page.next_cursor`, `meta.billing`, `request_id`).
+- **Pay Per Call**: Starts at `$0.0003` per call; failed upstream calls are never charged. New accounts include `$0.10` free trial credit (no card required).
 
-## Package & Install
+## Setup & Credentials
 
-```bash
-# Package as .difypkg using the Dify Plugin CLI
-dify plugin package .
-```
+1. Create a FeedMCP API key (`fmk_live_...`) at [feedmcp.com/console/keys](https://feedmcp.com/console/keys/?utm_source=dify).
+2. Install the plugin in Dify from the Dify Marketplace or by uploading `feedmcp-0.1.0.difypkg` from [GitHub Releases](https://github.com/FeedMCP/dify-plugin-feedmcp/releases).
+3. Enter your FeedMCP API key in the plugin provider configuration. Dify validates credentials against the free `GET https://api.feedmcp.com/v1/me` endpoint.
 
-Then upload `feedmcp.difypkg` in Dify (**Plugins → Install from Local Package**) or install directly from GitHub (`FeedMCP/dify-plugin-feedmcp`), and enter your `fmk_live_...` key from [feedmcp.com/console/keys](https://feedmcp.com/console/keys/?utm_source=dify).
+## Connection & Privacy
 
-## Test
-
-```bash
-python3 scripts/generate_tools.py
-uv run --with pyyaml --with httpx python -m unittest discover -s tests -v
-```
+- All API calls connect over HTTPS exclusively to `https://api.feedmcp.com`.
+- See [`PRIVACY.md`](./PRIVACY.md) and [https://feedmcp.com/privacy/](https://feedmcp.com/privacy/).
 
 ## License
 
