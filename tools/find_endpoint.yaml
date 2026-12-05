@@ -1,0 +1,26 @@
+identity:
+  name: find_endpoint
+  author: feedmcp
+  label:
+    en_US: Find FeedMCP Endpoints (Free)
+    zh_Hans: 搜索 FeedMCP 接口与单价（免费）
+description:
+  human:
+    en_US: Search all 193 FeedMCP endpoints across 21 platforms and check exact per-call USD prices. Always free.
+    zh_Hans: 按关键词搜索 FeedMCP 全部 21 平台 193 个接口与精确单价，完全免费。
+  llm: "Search FeedMCP's 193 endpoints across 21 platforms (Xiaohongshu, Douyin, WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, LinkedIn, Meta/Google Ads) and get parameter names and USD prices. Free."
+parameters:
+  - name: query
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Search query
+      zh_Hans: 搜索词
+    human_description:
+      en_US: Platform or data type to look up (e.g. xiaohongshu comments, wechat articles).
+      zh_Hans: 要查找的平台或数据类型（例如：小红书评论、公众号文章、抖音星图）。
+    llm_description: Natural-language query to match FeedMCP endpoints.
+extra:
+  python:
+    source: tools/find_endpoint.py

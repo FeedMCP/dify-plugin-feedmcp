@@ -1,0 +1,37 @@
+identity:
+  name: xiaohongshu_notes_comments_list
+  author: feedmcp
+  label:
+    en_US: "Xiaohongshu: List Note Comments"
+    zh_Hans: "小红书：笔记评论列表"
+description:
+  human:
+    en_US: "List public top-level comments on a Xiaohongshu note with pagination ($0.02/call)."
+    zh_Hans: "拉取小红书笔记评论区公开评论，支持游标翻页（$0.02/次）。"
+  llm: "List public top-level comments on a Xiaohongshu note with pagination ($0.02/call)."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Note ID"
+      zh_Hans: "笔记 ID"
+    human_description:
+      en_US: "Note ID"
+      zh_Hans: "笔记 ID"
+    llm_description: "Note ID"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/xiaohongshu_notes_comments_list.py

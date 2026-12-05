@@ -1,0 +1,70 @@
+identity:
+  name: xiaohongshu_notes_search
+  author: feedmcp
+  label:
+    en_US: "Xiaohongshu: Search Notes"
+    zh_Hans: "小红书：搜索笔记"
+description:
+  human:
+    en_US: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters ($0.03/call)."
+    zh_Hans: "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选（$0.03/次）。"
+  llm: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters ($0.03/call)."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    human_description:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    llm_description: "Keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Sort (general/latest/likes)"
+      zh_Hans: "排序（general/latest/likes）"
+    human_description:
+      en_US: "Sort (general/latest/likes)"
+      zh_Hans: "排序（general/latest/likes）"
+    llm_description: "Sort (general/latest/likes)"
+  - name: type
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Type (any/video/image)"
+      zh_Hans: "类型（any/video/image）"
+    human_description:
+      en_US: "Type (any/video/image)"
+      zh_Hans: "类型（any/video/image）"
+    llm_description: "Type (any/video/image)"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Time (any/day/week/half_year)"
+      zh_Hans: "时间范围"
+    human_description:
+      en_US: "Time (any/day/week/half_year)"
+      zh_Hans: "时间范围"
+    llm_description: "Time (any/day/week/half_year)"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/xiaohongshu_notes_search.py

@@ -1,0 +1,49 @@
+identity:
+  author: feedmcp
+  name: feedmcp
+  label:
+    en_US: FeedMCP Social & Market Data
+    zh_Hans: FeedMCP 社媒与内容数据
+  description:
+    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms (193 endpoints). Pay per call from $0.0003; failed calls are free.
+    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 平台 193 个公开数据接口。按次计费，失败不收费。
+  icon: icon.png
+  tags:
+    - social
+    - search
+    - business
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: FeedMCP API Key
+      zh_Hans: FeedMCP API Key
+    placeholder:
+      en_US: Paste your key starting with fmk_live_
+      zh_Hans: 粘贴以 fmk_live_ 开头的 API Key
+    help:
+      en_US: Create an API key in the FeedMCP console ($0.10 free trial, no card required).
+      zh_Hans: 在 FeedMCP 控制台创建 Key（邮箱注册即送 $0.10 试用金，无需绑卡）。
+    url: https://feedmcp.com/console/keys/?utm_source=dify
+tools:
+  - tools/find_endpoint.yaml
+  - tools/call_endpoint.yaml
+  - tools/xiaohongshu_notes_search.yaml
+  - tools/xiaohongshu_notes_get.yaml
+  - tools/xiaohongshu_notes_comments_list.yaml
+  - tools/xiaohongshu_pgy_creators_search.yaml
+  - tools/xiaohongshu_pgy_keywords_metrics.yaml
+  - tools/douyin_videos_search.yaml
+  - tools/douyin_videos_comments_list.yaml
+  - tools/douyin_trends_list.yaml
+  - tools/douyin_xingtu_creators_rates_get.yaml
+  - tools/douyin_index_keywords_history.yaml
+  - tools/wechat_mp_accounts_articles_list.yaml
+  - tools/wechat_mp_articles_get.yaml
+  - tools/wechat_mp_articles_stats.yaml
+  - tools/wechat_channels_videos_search.yaml
+  - tools/youtube_videos_transcript_get.yaml
+extra:
+  python:
+    source: provider/feedmcp.py

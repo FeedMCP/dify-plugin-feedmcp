@@ -1,0 +1,16 @@
+identity:
+  name: douyin_trends_list
+  author: feedmcp
+  label:
+    en_US: "Douyin: Trending List"
+    zh_Hans: "抖音：实时热榜"
+description:
+  human:
+    en_US: "Fetch current Douyin hot search trending topics ($0.002/call)."
+    zh_Hans: "获取抖音实时热搜榜单（$0.002/次）。"
+  llm: "Fetch current Douyin hot search trending topics ($0.002/call)."
+parameters:
+  []
+extra:
+  python:
+    source: tools/douyin_trends_list.py

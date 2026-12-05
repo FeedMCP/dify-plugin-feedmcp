@@ -1,0 +1,26 @@
+identity:
+  name: xiaohongshu_pgy_keywords_metrics
+  author: feedmcp
+  label:
+    en_US: "Xiaohongshu PGY: Keyword Metrics"
+    zh_Hans: "小红书蒲公英：关键词热度指标"
+description:
+  human:
+    en_US: "Retrieve PGY search volume, competition, and engagement metrics for a Xiaohongshu keyword."
+    zh_Hans: "获取小红书蒲公英关键词搜索量、竞争度与互动指标。"
+  llm: "Retrieve PGY search volume, competition, and engagement metrics for a Xiaohongshu keyword."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    human_description:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    llm_description: "Keyword"
+extra:
+  python:
+    source: tools/xiaohongshu_pgy_keywords_metrics.py

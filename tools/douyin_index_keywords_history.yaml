@@ -1,0 +1,48 @@
+identity:
+  name: douyin_index_keywords_history
+  author: feedmcp
+  label:
+    en_US: "Douyin Ocean Engine: Keyword Trend History"
+    zh_Hans: "巨量算数：关键词趋势指数"
+description:
+  human:
+    en_US: "Query daily Ocean Engine (Douyin) keyword search & content index history."
+    zh_Hans: "查询巨量算数关键词历史热度指数趋势。"
+  llm: "Query daily Ocean Engine (Douyin) keyword search & content index history."
+parameters:
+  - name: keywords
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keywords (comma-separated)"
+      zh_Hans: "关键词（逗号分隔）"
+    human_description:
+      en_US: "Keywords (comma-separated)"
+      zh_Hans: "关键词（逗号分隔）"
+    llm_description: "Keywords (comma-separated)"
+  - name: start_date
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Start date (YYYY-MM-DD)"
+      zh_Hans: "开始日期"
+    human_description:
+      en_US: "Start date (YYYY-MM-DD)"
+      zh_Hans: "开始日期"
+    llm_description: "Start date (YYYY-MM-DD)"
+  - name: end_date
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "End date (YYYY-MM-DD)"
+      zh_Hans: "结束日期"
+    human_description:
+      en_US: "End date (YYYY-MM-DD)"
+      zh_Hans: "结束日期"
+    llm_description: "End date (YYYY-MM-DD)"
+extra:
+  python:
+    source: tools/douyin_index_keywords_history.py

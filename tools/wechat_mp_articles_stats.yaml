@@ -1,0 +1,26 @@
+identity:
+  name: wechat_mp_articles_stats
+  author: feedmcp
+  label:
+    en_US: "WeChat MP: Article Read & Like Stats"
+    zh_Hans: "微信公众号：阅读点赞在看数据"
+description:
+  human:
+    en_US: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article ($0.02/call)."
+    zh_Hans: "查询微信公众号文章阅读数、点赞、在看、分享与评论数（$0.02/次）。"
+  llm: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article ($0.02/call)."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "WeChat article URL"
+      zh_Hans: "公众号文章链接"
+    human_description:
+      en_US: "WeChat article URL"
+      zh_Hans: "公众号文章链接"
+    llm_description: "WeChat article URL"
+extra:
+  python:
+    source: tools/wechat_mp_articles_stats.py

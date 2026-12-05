@@ -1,0 +1,33 @@
+version: 0.1.0
+type: plugin
+author: feedmcp
+name: feedmcp
+label:
+  en_US: FeedMCP Social & Market Data
+  zh_Hans: FeedMCP 社媒与内容数据
+description:
+  en_US: "Public social media, creator marketing, ad library, and search trend data across 21 global and Chinese platforms (193 endpoints: Xiaohongshu + PGY, Douyin + Xingtu & Ocean Engine Index, WeChat MP/Channels/Search, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, Meta/Google Ads). Pay per call from $0.0003; failed calls are free."
+  zh_Hans: "一把 FeedMCP Key 接入小红书（含蒲公英）、抖音（含星图与巨量算数）、微信公众号/视频号/搜一搜、微博、B站、知乎、快手以及 TikTok、YouTube、X、Instagram、Reddit 等 21 个平台 193 个公开数据接口。内置 17 个高频工具并可调用全部 193 个接口，免平台账号登录，按次计费、失败不收费。"
+icon: icon.png
+created_at: "2026-12-05T18:00:00Z"
+resource:
+  memory: 1048576
+plugins:
+  tools:
+    - provider/feedmcp.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+tags:
+  - social
+  - search
+  - business
+privacy: PRIVACY.md
+repo: https://github.com/FeedMCP/dify-plugin-feedmcp

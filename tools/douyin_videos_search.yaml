@@ -1,0 +1,59 @@
+identity:
+  name: douyin_videos_search
+  author: feedmcp
+  label:
+    en_US: "Douyin: Search Videos"
+    zh_Hans: "抖音：搜索视频"
+description:
+  human:
+    en_US: "Search public Douyin videos by keyword with sort and time filters ($0.02/call)."
+    zh_Hans: "按关键词搜索抖音公开视频，支持排序与发布时间筛选（$0.02/次）。"
+  llm: "Search public Douyin videos by keyword with sort and time filters ($0.02/call)."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    human_description:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    llm_description: "Keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Sort order"
+      zh_Hans: "排序方式"
+    human_description:
+      en_US: "Sort order"
+      zh_Hans: "排序方式"
+    llm_description: "Sort order"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Time window"
+      zh_Hans: "时间范围"
+    human_description:
+      en_US: "Time window"
+      zh_Hans: "时间范围"
+    llm_description: "Time window"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/douyin_videos_search.py

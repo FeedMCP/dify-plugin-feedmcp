@@ -1,0 +1,37 @@
+identity:
+  name: wechat_channels_videos_search
+  author: feedmcp
+  label:
+    en_US: "WeChat Channels: Search Videos"
+    zh_Hans: "微信视频号：搜索视频"
+description:
+  human:
+    en_US: "Search public WeChat Channels short videos by keyword ($0.02/call)."
+    zh_Hans: "按关键词搜索微信视频号公开视频（$0.02/次）。"
+  llm: "Search public WeChat Channels short videos by keyword ($0.02/call)."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    human_description:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    llm_description: "Keyword"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/wechat_channels_videos_search.py

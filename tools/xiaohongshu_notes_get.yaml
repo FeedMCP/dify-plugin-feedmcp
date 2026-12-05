@@ -1,0 +1,37 @@
+identity:
+  name: xiaohongshu_notes_get
+  author: feedmcp
+  label:
+    en_US: "Xiaohongshu: Get Note Detail"
+    zh_Hans: "小红书：笔记详情"
+description:
+  human:
+    en_US: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note ($0.02/call)."
+    zh_Hans: "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数（$0.02/次）。"
+  llm: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note ($0.02/call)."
+parameters:
+  - name: id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Note ID"
+      zh_Hans: "笔记 ID"
+    human_description:
+      en_US: "Note ID"
+      zh_Hans: "笔记 ID"
+    llm_description: "Note ID"
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Note URL"
+      zh_Hans: "笔记链接"
+    human_description:
+      en_US: "Note URL"
+      zh_Hans: "笔记链接"
+    llm_description: "Note URL"
+extra:
+  python:
+    source: tools/xiaohongshu_notes_get.py

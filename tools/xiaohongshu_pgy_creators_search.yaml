@@ -1,0 +1,48 @@
+identity:
+  name: xiaohongshu_pgy_creators_search
+  author: feedmcp
+  label:
+    en_US: "Xiaohongshu PGY: Search Creators"
+    zh_Hans: "小红书蒲公英：搜索博主"
+description:
+  human:
+    en_US: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians ($0.04/call)."
+    zh_Hans: "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数（$0.04/次）。"
+  llm: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians ($0.04/call)."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    human_description:
+      en_US: "Keyword"
+      zh_Hans: "关键词"
+    llm_description: "Keyword"
+  - name: by
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Match by (content/name)"
+      zh_Hans: "匹配方式（content/name）"
+    human_description:
+      en_US: "Match by (content/name)"
+      zh_Hans: "匹配方式（content/name）"
+    llm_description: "Match by (content/name)"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/xiaohongshu_pgy_creators_search.py

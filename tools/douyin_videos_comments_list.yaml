@@ -1,0 +1,37 @@
+identity:
+  name: douyin_videos_comments_list
+  author: feedmcp
+  label:
+    en_US: "Douyin: List Video Comments"
+    zh_Hans: "抖音：视频评论列表"
+description:
+  human:
+    en_US: "Fetch public comments on a Douyin video ($0.002/call)."
+    zh_Hans: "拉取抖音视频公开评论（$0.002/次）。"
+  llm: "Fetch public comments on a Douyin video ($0.002/call)."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    human_description:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    llm_description: "Video ID"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/douyin_videos_comments_list.py

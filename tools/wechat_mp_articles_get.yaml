@@ -1,0 +1,26 @@
+identity:
+  name: wechat_mp_articles_get
+  author: feedmcp
+  label:
+    en_US: "WeChat MP: Get Article Full Text"
+    zh_Hans: "微信公众号：文章正文提取"
+description:
+  human:
+    en_US: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL ($0.02/call)."
+    zh_Hans: "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间（$0.02/次）。"
+  llm: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL ($0.02/call)."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "WeChat article URL"
+      zh_Hans: "公众号文章链接"
+    human_description:
+      en_US: "WeChat article URL"
+      zh_Hans: "公众号文章链接"
+    llm_description: "WeChat article URL"
+extra:
+  python:
+    source: tools/wechat_mp_articles_get.py

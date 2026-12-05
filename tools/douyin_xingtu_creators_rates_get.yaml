@@ -1,0 +1,26 @@
+identity:
+  name: douyin_xingtu_creators_rates_get
+  author: feedmcp
+  label:
+    en_US: "Douyin Xingtu: Creator Rates"
+    zh_Hans: "抖音星图：达人报价"
+description:
+  human:
+    en_US: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID."
+    zh_Hans: "查询抖音星图达人不同视频时长档位的商单报价。"
+  llm: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Xingtu creator ID"
+      zh_Hans: "星图达人 ID"
+    human_description:
+      en_US: "Xingtu creator ID"
+      zh_Hans: "星图达人 ID"
+    llm_description: "Xingtu creator ID"
+extra:
+  python:
+    source: tools/douyin_xingtu_creators_rates_get.py

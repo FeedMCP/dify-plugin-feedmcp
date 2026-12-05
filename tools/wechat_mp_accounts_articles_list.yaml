@@ -1,0 +1,37 @@
+identity:
+  name: wechat_mp_accounts_articles_list
+  author: feedmcp
+  label:
+    en_US: "WeChat MP: List Account Articles"
+    zh_Hans: "微信公众号：历史文章列表"
+description:
+  human:
+    en_US: "List historical published articles of a WeChat Official Account ($0.02/call)."
+    zh_Hans: "获取微信公众号历史群发文章列表（$0.02/次）。"
+  llm: "List historical published articles of a WeChat Official Account ($0.02/call)."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Official Account ID / biz / name"
+      zh_Hans: "公众号 ID / biz / 名称"
+    human_description:
+      en_US: "Official Account ID / biz / name"
+      zh_Hans: "公众号 ID / biz / 名称"
+    llm_description: "Official Account ID / biz / name"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/wechat_mp_accounts_articles_list.py

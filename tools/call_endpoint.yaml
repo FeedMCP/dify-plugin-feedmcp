@@ -1,0 +1,48 @@
+identity:
+  name: call_endpoint
+  author: feedmcp
+  label:
+    en_US: Call Any FeedMCP Endpoint
+    zh_Hans: 调用任意 FeedMCP 接口
+description:
+  human:
+    en_US: Call any of the 193 FeedMCP endpoints by ID with JSON parameters. Pay per call from $0.0003; failed calls are free.
+    zh_Hans: 通过接口编号与 JSON 参数调用全部 193 个 FeedMCP 接口。按次计费 $0.0003 起，失败不收费。
+  llm: "Call any FeedMCP endpoint by its dotted ID (e.g. bilibili.videos.search, weibo.trends.list, meta.ads.search) with a JSON object of query parameters. Discover endpoint IDs and prices first using find_endpoint."
+parameters:
+  - name: endpoint
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Endpoint ID
+      zh_Hans: 接口编号
+    human_description:
+      en_US: Dotted FeedMCP endpoint ID (e.g. xiaohongshu.notes.search).
+      zh_Hans: FeedMCP 接口编号（例如 xiaohongshu.notes.search）。
+    llm_description: Dotted FeedMCP endpoint ID.
+  - name: params_json
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Parameters (JSON)
+      zh_Hans: 参数（JSON 字符串）
+    human_description:
+      en_US: JSON object of query parameters (e.g. {"keyword":"camping"}).
+      zh_Hans: 查询参数 JSON 对象（例如 {"keyword":"露营"}）。
+    llm_description: JSON object of query parameters for the endpoint.
+  - name: max_price
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Max Price (USD)
+      zh_Hans: 最高单价限制（USD）
+    human_description:
+      en_US: Optional X-Max-Price safety cap (USD).
+      zh_Hans: 可选单次最高费用保护（美元）。
+    llm_description: Optional USD price cap sent as X-Max-Price.
+extra:
+  python:
+    source: tools/call_endpoint.py

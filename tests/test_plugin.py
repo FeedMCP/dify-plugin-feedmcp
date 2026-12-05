@@ -1,0 +1,61 @@
+import pathlib
+import unittest
+
+import httpx
+import yaml
+
+from tools.client import FeedMCPClient, FeedMCPError, endpoint_to_path
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+class TestDifyPluginFeedMCP(unittest.TestCase):
+    def test_manifest_and_provider_yaml_valid(self) -> None:
+        manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["type"], "plugin")
+        self.assertEqual(manifest["author"], "feedmcp")
+        self.assertEqual(manifest["name"], "feedmcp")
+        self.assertTrue((ROOT / "_assets" / manifest["icon"]).exists())
+        self.assertTrue((ROOT / manifest["privacy"]).exists())
+
+        provider = yaml.safe_load((ROOT / "provider" / "feedmcp.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(provider["identity"]["name"], "feedmcp")
+        self.assertGreaterEqual(len(provider["tools"]), 17)
+        for tool_rel in provider["tools"]:
+            tool_path = ROOT / tool_rel
+            self.assertTrue(tool_path.exists(), f"missing {tool_rel}")
+            tool_doc = yaml.safe_load(tool_path.read_text(encoding="utf-8"))
+            py_rel = tool_doc["extra"]["python"]["source"]
+            self.assertTrue((ROOT / py_rel).exists(), f"missing {py_rel}")
+
+    def test_client_paths_headers_and_errors(self) -> None:
+        self.assertEqual(endpoint_to_path("xiaohongshu.notes.search"), "/v1/xiaohongshu/notes/search")
+        captured: list[httpx.Request] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            captured.append(request)
+            if request.url.path == "/v1/me":
+                return httpx.Response(200, json={"user": {"balance": "0.10"}})
+            if request.url.path == "/v1/wechat_mp/articles/stats":
+                return httpx.Response(200, json={"code": "ok", "data": {"item": {"reads": 12000}}})
+            return httpx.Response(401, json={"error": {"code": "unauthorized", "message": "Bad key"}})
+
+        client = FeedMCPClient("fmk_test_key", transport=httpx.MockTransport(handler))
+        self.assertEqual(client.account()["user"]["balance"], "0.10")
+        res = client.call("wechat_mp.articles.stats", {"url": "https://mp.weixin.qq.com/s/abc"}, max_price="0.05")
+        self.assertEqual(res["data"]["item"]["reads"], 12000)
+        self.assertEqual(captured[-1].headers["authorization"], "Bearer fmk_test_key")
+        self.assertEqual(captured[-1].headers["x-max-price"], "0.05")
+
+        with self.assertRaises(FeedMCPError) as ctx:
+            client.call("douyin.trends.list")
+        self.assertEqual(ctx.exception.status_code, 401)
+
+    def test_live_free_find(self) -> None:
+        res = FeedMCPClient("").find("wechat")
+        self.assertIn("items", res)
+        self.assertGreater(len(res["items"]), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

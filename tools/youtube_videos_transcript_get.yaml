@@ -1,0 +1,26 @@
+identity:
+  name: youtube_videos_transcript_get
+  author: feedmcp
+  label:
+    en_US: "YouTube: Get Video Transcript"
+    zh_Hans: "YouTube：提取视频字幕"
+description:
+  human:
+    en_US: "Extract timestamped transcript text from a public YouTube video ($0.006/call)."
+    zh_Hans: "提取公开 YouTube 视频带时间戳字幕文本（$0.006/次）。"
+  llm: "Extract timestamped transcript text from a public YouTube video ($0.006/call)."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "YouTube video ID or URL"
+      zh_Hans: "YouTube 视频 ID 或链接"
+    human_description:
+      en_US: "YouTube video ID or URL"
+      zh_Hans: "YouTube 视频 ID 或链接"
+    llm_description: "YouTube video ID or URL"
+extra:
+  python:
+    source: tools/youtube_videos_transcript_get.py
