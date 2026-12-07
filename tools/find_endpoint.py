@@ -4,11 +4,11 @@ from typing import Any
 
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.base import FeedMCPTool
+from tools import base
 from tools.client import FeedMCPError
 
 
-class FindEndpointTool(FeedMCPTool):
+class FindEndpointTool(base.FeedMCPTool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         query = str(tool_parameters.get("query", "")).strip()
         if not query:

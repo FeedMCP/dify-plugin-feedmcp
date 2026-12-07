@@ -31,3 +31,8 @@ tags:
   - business
 privacy: PRIVACY.md
 repo: https://github.com/FeedMCP/dify-plugin-feedmcp
+contact: support@feedmcp.com
+network:
+  domains:
+    - api.feedmcp.com
+    - feedmcp.com

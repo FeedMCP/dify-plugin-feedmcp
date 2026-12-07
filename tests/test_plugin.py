@@ -1,4 +1,7 @@
+import importlib
+import inspect
 import pathlib
+import re
 import unittest
 
 import httpx
@@ -15,8 +18,13 @@ class TestDifyPluginFeedMCP(unittest.TestCase):
         self.assertEqual(manifest["type"], "plugin")
         self.assertEqual(manifest["author"], "feedmcp")
         self.assertEqual(manifest["name"], "feedmcp")
+        self.assertTrue(manifest.get("contact"), "manifest.yaml must declare contact")
+        self.assertIn("api.feedmcp.com", (manifest.get("network") or {}).get("domains", []))
         self.assertTrue((ROOT / "_assets" / manifest["icon"]).exists())
         self.assertTrue((ROOT / manifest["privacy"]).exists())
+
+        readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"[\u4e00-\u9fff]", readme_text), "README.md must not contain CJK characters")
 
         provider = yaml.safe_load((ROOT / "provider" / "feedmcp.yaml").read_text(encoding="utf-8"))
         self.assertEqual(provider["identity"]["name"], "feedmcp")
@@ -27,6 +35,24 @@ class TestDifyPluginFeedMCP(unittest.TestCase):
             tool_doc = yaml.safe_load(tool_path.read_text(encoding="utf-8"))
             py_rel = tool_doc["extra"]["python"]["source"]
             self.assertTrue((ROOT / py_rel).exists(), f"missing {py_rel}")
+
+    def test_each_tool_module_exposes_exactly_one_tool_subclass(self) -> None:
+        try:
+            from dify_plugin import Tool
+        except ImportError:
+            self.skipTest("dify_plugin not installed in test env")
+        provider = yaml.safe_load((ROOT / "provider" / "feedmcp.yaml").read_text(encoding="utf-8"))
+        for tool_rel in provider["tools"]:
+            tool_doc = yaml.safe_load((ROOT / tool_rel).read_text(encoding="utf-8"))
+            py_rel = tool_doc["extra"]["python"]["source"]
+            mod_name = py_rel[:-3].replace("/", ".")
+            mod = importlib.import_module(mod_name)
+            subclasses = [
+                obj
+                for obj in vars(mod).values()
+                if inspect.isclass(obj) and issubclass(obj, Tool) and obj is not Tool
+            ]
+            self.assertEqual(len(subclasses), 1, f"{py_rel} must define/expose exactly 1 Tool subclass, found {subclasses}")
 
     def test_client_paths_headers_and_errors(self) -> None:
         self.assertEqual(endpoint_to_path("xiaohongshu.notes.search"), "/v1/xiaohongshu/notes/search")

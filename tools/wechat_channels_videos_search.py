@@ -1,6 +1,7 @@
-from tools.base import FeedMCPTool
+# Import the module, not the base class, so Dify's loader finds exactly one Tool subclass.
+from tools import base
 
 
-class WechatChannelsVideosSearchTool(FeedMCPTool):
+class WechatChannelsVideosSearchTool(base.FeedMCPTool):
     endpoint_id = 'wechat_channels.videos.search'
     param_keys = ('keyword', 'cursor')

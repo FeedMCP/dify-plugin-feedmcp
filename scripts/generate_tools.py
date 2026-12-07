@@ -233,8 +233,9 @@ def render_py(spec: dict) -> str:
     if len(spec["params"]) == 1:
         keys += ","
     return (
-        "from tools.base import FeedMCPTool\n\n\n"
-        f"class {class_name(spec['name'])}(FeedMCPTool):\n"
+        "# Import the module, not the base class, so Dify's loader finds exactly one Tool subclass.\n"
+        "from tools import base\n\n\n"
+        f"class {class_name(spec['name'])}(base.FeedMCPTool):\n"
         f"    endpoint_id = {spec['endpoint']!r}\n"
         f"    param_keys = ({keys})\n"
     )
@@ -281,11 +282,11 @@ from typing import Any
 
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.base import FeedMCPTool
+from tools import base
 from tools.client import FeedMCPError
 
 
-class FindEndpointTool(FeedMCPTool):
+class FindEndpointTool(base.FeedMCPTool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         query = str(tool_parameters.get("query", "")).strip()
         if not query:
@@ -362,11 +363,11 @@ from typing import Any
 
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from tools.base import FeedMCPTool
+from tools import base
 from tools.client import FeedMCPError
 
 
-class CallEndpointTool(FeedMCPTool):
+class CallEndpointTool(base.FeedMCPTool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         endpoint = str(tool_parameters.get("endpoint", "")).strip()
         raw_params = tool_parameters.get("params_json") or "{}"

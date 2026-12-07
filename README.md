@@ -2,7 +2,7 @@
 
 Official Dify 1.0+ tool plugin for **FeedMCP** — query read-only public social media, creator marketing, ad library, and search trend data across **21 global and Chinese platforms (193 endpoints)** with a single API key.
 
-> [简体中文文档](./readme/README_zh_Hans.md) · [Documentation](https://feedmcp.com/docs/?utm_source=dify) · [Get an API Key ($0.10 free trial)](https://feedmcp.com/console/keys/?utm_source=dify) · [Source Repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
+> [Simplified Chinese README](./readme/README_zh_Hans.md) · [Documentation](https://feedmcp.com/docs/?utm_source=dify) · [Get an API Key ($0.10 free trial)](https://feedmcp.com/console/keys/?utm_source=dify) · [Source Repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
 
 ## Features
 
