@@ -6,9 +6,9 @@ identity:
     zh_Hans: "巨量算数：关键词趋势指数"
 description:
   human:
-    en_US: "Query daily Ocean Engine (Douyin) keyword search & content index history."
-    zh_Hans: "查询巨量算数关键词历史热度指数趋势。"
-  llm: "Query daily Ocean Engine (Douyin) keyword search & content index history."
+    en_US: "Query daily Ocean Engine (Douyin) keyword search & content index history. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "查询巨量算数关键词历史热度指数趋势。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Query daily Ocean Engine (Douyin) keyword search & content index history. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: keywords
     type: string

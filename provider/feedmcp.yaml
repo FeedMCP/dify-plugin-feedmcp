@@ -5,8 +5,8 @@ identity:
     en_US: FeedMCP Social & Market Data
     zh_Hans: FeedMCP 社媒与内容数据
   description:
-    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms (193 endpoints). Pay per call from $0.0003; failed calls are free.
-    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 平台 193 个公开数据接口。按次计费，失败不收费。
+    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms. Pay per call; failed calls are free.
+    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 个平台的公开数据接口。按次计费，失败不收费。
   icon: icon.png
   tags:
     - social

@@ -6,8 +6,8 @@ identity:
     zh_Hans: 调用任意 FeedMCP 接口
 description:
   human:
-    en_US: Call any of the 193 FeedMCP endpoints by ID with JSON parameters. Pay per call from $0.0003; failed calls are free.
-    zh_Hans: 通过接口编号与 JSON 参数调用全部 193 个 FeedMCP 接口。按次计费 $0.0003 起，失败不收费。
+    en_US: Call any FeedMCP endpoint by ID with JSON parameters. Pay per call; failed calls are free. Look up current prices with the free find_endpoint tool.
+    zh_Hans: 通过接口编号与 JSON 参数调用任意 FeedMCP 接口。按次计费，失败不收费，当前单价可用免费的 find_endpoint 工具查询。
   llm: "Call any FeedMCP endpoint by its dotted ID (e.g. bilibili.videos.search, weibo.trends.list, meta.ads.search) with a JSON object of query parameters. Discover endpoint IDs and prices first using find_endpoint."
 parameters:
   - name: endpoint

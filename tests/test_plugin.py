@@ -36,6 +36,22 @@ class TestDifyPluginFeedMCP(unittest.TestCase):
             py_rel = tool_doc["extra"]["python"]["source"]
             self.assertTrue((ROOT / py_rel).exists(), f"missing {py_rel}")
 
+    def test_no_hardcoded_prices_or_endpoint_counts(self) -> None:
+        """Prices and endpoint counts change on the server; only the $0.10 sign-up credit may be stated."""
+        files = [ROOT / "manifest.yaml", ROOT / "README.md", ROOT / "provider" / "feedmcp.yaml"]
+        files += sorted((ROOT / "readme").glob("*.md")) + sorted((ROOT / "tools").glob("*.yaml"))
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            prices = [p for p in re.findall(r"\$\s*(\d+(?:\.\d+)?)", text) if p != "0.10"]
+            self.assertEqual(prices, [], f"{path.name} states a price")
+            counts = re.findall(r"\d+\+?[ -](?:FeedMCP )?endpoints?\b|\d+\+?\s*个(?!平台)[^，。；、\n]{0,12}接口", text)
+            self.assertEqual(counts, [], f"{path.name} states an endpoint count")
+
+    def test_user_agent_matches_manifest_version(self) -> None:
+        manifest = yaml.safe_load((ROOT / "manifest.yaml").read_text(encoding="utf-8"))
+        headers = FeedMCPClient("")._headers()
+        self.assertEqual(headers["User-Agent"], f"dify-plugin-feedmcp/{manifest['version']}")
+
     def test_each_tool_module_exposes_exactly_one_tool_subclass(self) -> None:
         try:
             from dify_plugin import Tool

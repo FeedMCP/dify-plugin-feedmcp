@@ -6,9 +6,9 @@ identity:
     zh_Hans: "抖音星图：达人报价"
 description:
   human:
-    en_US: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID."
-    zh_Hans: "查询抖音星图达人不同视频时长档位的商单报价。"
-  llm: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID."
+    en_US: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "查询抖音星图达人不同视频时长档位的商单报价。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: id
     type: string

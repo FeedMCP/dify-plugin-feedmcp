@@ -6,9 +6,9 @@ identity:
     zh_Hans: "YouTube：提取视频字幕"
 description:
   human:
-    en_US: "Extract timestamped transcript text from a public YouTube video ($0.006/call)."
-    zh_Hans: "提取公开 YouTube 视频带时间戳字幕文本（$0.006/次）。"
-  llm: "Extract timestamped transcript text from a public YouTube video ($0.006/call)."
+    en_US: "Extract timestamped transcript text from a public YouTube video. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "提取公开 YouTube 视频带时间戳字幕文本。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Extract timestamped transcript text from a public YouTube video. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: id
     type: string

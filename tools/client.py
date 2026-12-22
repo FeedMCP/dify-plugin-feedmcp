@@ -43,7 +43,7 @@ class FeedMCPClient:
     def _headers(self, *, require_auth: bool = False, max_price: str | None = None) -> dict[str, str]:
         headers = {
             "Accept": "application/json",
-            "User-Agent": "dify-plugin-feedmcp/0.1.0",
+            "User-Agent": "dify-plugin-feedmcp/0.1.1",
         }
         if self.api_key:
             headers["Authorization"] = (

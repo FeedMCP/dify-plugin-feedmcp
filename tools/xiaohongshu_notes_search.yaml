@@ -6,9 +6,9 @@ identity:
     zh_Hans: "小红书：搜索笔记"
 description:
   human:
-    en_US: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters ($0.03/call)."
-    zh_Hans: "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选（$0.03/次）。"
-  llm: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters ($0.03/call)."
+    en_US: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: keyword
     type: string

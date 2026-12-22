@@ -6,9 +6,9 @@ identity:
     zh_Hans: "小红书：笔记评论列表"
 description:
   human:
-    en_US: "List public top-level comments on a Xiaohongshu note with pagination ($0.02/call)."
-    zh_Hans: "拉取小红书笔记评论区公开评论，支持游标翻页（$0.02/次）。"
-  llm: "List public top-level comments on a Xiaohongshu note with pagination ($0.02/call)."
+    en_US: "List public top-level comments on a Xiaohongshu note with pagination. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "拉取小红书笔记评论区公开评论，支持游标翻页。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List public top-level comments on a Xiaohongshu note with pagination. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: id
     type: string

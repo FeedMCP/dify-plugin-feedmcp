@@ -6,9 +6,9 @@ identity:
     zh_Hans: "小红书：笔记详情"
 description:
   human:
-    en_US: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note ($0.02/call)."
-    zh_Hans: "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数（$0.02/次）。"
-  llm: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note ($0.02/call)."
+    en_US: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: id
     type: string

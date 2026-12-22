@@ -6,9 +6,9 @@ identity:
     zh_Hans: "抖音：搜索视频"
 description:
   human:
-    en_US: "Search public Douyin videos by keyword with sort and time filters ($0.02/call)."
-    zh_Hans: "按关键词搜索抖音公开视频，支持排序与发布时间筛选（$0.02/次）。"
-  llm: "Search public Douyin videos by keyword with sort and time filters ($0.02/call)."
+    en_US: "Search public Douyin videos by keyword with sort and time filters. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索抖音公开视频，支持排序与发布时间筛选。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public Douyin videos by keyword with sort and time filters. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: keyword
     type: string

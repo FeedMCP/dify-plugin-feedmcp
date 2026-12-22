@@ -6,9 +6,9 @@ identity:
     zh_Hans: "微信公众号：阅读点赞在看数据"
 description:
   human:
-    en_US: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article ($0.02/call)."
-    zh_Hans: "查询微信公众号文章阅读数、点赞、在看、分享与评论数（$0.02/次）。"
-  llm: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article ($0.02/call)."
+    en_US: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "查询微信公众号文章阅读数、点赞、在看、分享与评论数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Fetch read count, likes, wows, shares, and comment counts for a WeChat article. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: url
     type: string

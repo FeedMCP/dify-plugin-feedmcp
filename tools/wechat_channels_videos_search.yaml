@@ -6,9 +6,9 @@ identity:
     zh_Hans: "微信视频号：搜索视频"
 description:
   human:
-    en_US: "Search public WeChat Channels short videos by keyword ($0.02/call)."
-    zh_Hans: "按关键词搜索微信视频号公开视频（$0.02/次）。"
-  llm: "Search public WeChat Channels short videos by keyword ($0.02/call)."
+    en_US: "Search public WeChat Channels short videos by keyword. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索微信视频号公开视频。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public WeChat Channels short videos by keyword. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: keyword
     type: string

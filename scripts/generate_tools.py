@@ -10,14 +10,19 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOLS_DIR = ROOT / "tools"
 PROVIDER_YAML = ROOT / "provider" / "feedmcp.yaml"
 
+# Prices and endpoint counts change on the server, so no tool text states them.
+# find_endpoint returns the live price instead.
+BILLING_EN = "Billed per call; look up the current price with the free find_endpoint tool."
+BILLING_ZH = "按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+
 ENDPOINT_TOOLS = [
     {
         "name": "xiaohongshu_notes_search",
         "endpoint": "xiaohongshu.notes.search",
         "en_label": "Xiaohongshu: Search Notes",
         "zh_label": "小红书：搜索笔记",
-        "en_desc": "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters ($0.03/call).",
-        "zh_desc": "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选（$0.03/次）。",
+        "en_desc": "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters.",
+        "zh_desc": "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选。",
         "params": [
             ("keyword", "Keyword", "关键词", True),
             ("sort", "Sort (general/latest/likes)", "排序（general/latest/likes）", False),
@@ -31,8 +36,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "xiaohongshu.notes.get",
         "en_label": "Xiaohongshu: Get Note Detail",
         "zh_label": "小红书：笔记详情",
-        "en_desc": "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note ($0.02/call).",
-        "zh_desc": "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数（$0.02/次）。",
+        "en_desc": "Fetch full text, tags, cover, author, likes, saves, comments, and shares for one Xiaohongshu note.",
+        "zh_desc": "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数。",
         "params": [
             ("id", "Note ID", "笔记 ID", False),
             ("url", "Note URL", "笔记链接", False),
@@ -43,8 +48,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "xiaohongshu.notes.comments.list",
         "en_label": "Xiaohongshu: List Note Comments",
         "zh_label": "小红书：笔记评论列表",
-        "en_desc": "List public top-level comments on a Xiaohongshu note with pagination ($0.02/call).",
-        "zh_desc": "拉取小红书笔记评论区公开评论，支持游标翻页（$0.02/次）。",
+        "en_desc": "List public top-level comments on a Xiaohongshu note with pagination.",
+        "zh_desc": "拉取小红书笔记评论区公开评论，支持游标翻页。",
         "params": [
             ("id", "Note ID", "笔记 ID", True),
             ("cursor", "Pagination cursor", "翻页游标", False),
@@ -55,8 +60,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "xiaohongshu.pgy.creators.search",
         "en_label": "Xiaohongshu PGY: Search Creators",
         "zh_label": "小红书蒲公英：搜索博主",
-        "en_desc": "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians ($0.04/call).",
-        "zh_desc": "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数（$0.04/次）。",
+        "en_desc": "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians.",
+        "zh_desc": "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数。",
         "params": [
             ("keyword", "Keyword", "关键词", True),
             ("by", "Match by (content/name)", "匹配方式（content/name）", False),
@@ -77,8 +82,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "douyin.videos.search",
         "en_label": "Douyin: Search Videos",
         "zh_label": "抖音：搜索视频",
-        "en_desc": "Search public Douyin videos by keyword with sort and time filters ($0.02/call).",
-        "zh_desc": "按关键词搜索抖音公开视频，支持排序与发布时间筛选（$0.02/次）。",
+        "en_desc": "Search public Douyin videos by keyword with sort and time filters.",
+        "zh_desc": "按关键词搜索抖音公开视频，支持排序与发布时间筛选。",
         "params": [
             ("keyword", "Keyword", "关键词", True),
             ("sort", "Sort order", "排序方式", False),
@@ -91,8 +96,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "douyin.videos.comments.list",
         "en_label": "Douyin: List Video Comments",
         "zh_label": "抖音：视频评论列表",
-        "en_desc": "Fetch public comments on a Douyin video ($0.002/call).",
-        "zh_desc": "拉取抖音视频公开评论（$0.002/次）。",
+        "en_desc": "Fetch public comments on a Douyin video.",
+        "zh_desc": "拉取抖音视频公开评论。",
         "params": [
             ("id", "Video ID", "视频 ID", True),
             ("cursor", "Pagination cursor", "翻页游标", False),
@@ -103,8 +108,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "douyin.trends.list",
         "en_label": "Douyin: Trending List",
         "zh_label": "抖音：实时热榜",
-        "en_desc": "Fetch current Douyin hot search trending topics ($0.002/call).",
-        "zh_desc": "获取抖音实时热搜榜单（$0.002/次）。",
+        "en_desc": "Fetch current Douyin hot search trending topics.",
+        "zh_desc": "获取抖音实时热搜榜单。",
         "params": [],
     },
     {
@@ -134,8 +139,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "wechat_mp.accounts.articles.list",
         "en_label": "WeChat MP: List Account Articles",
         "zh_label": "微信公众号：历史文章列表",
-        "en_desc": "List historical published articles of a WeChat Official Account ($0.02/call).",
-        "zh_desc": "获取微信公众号历史群发文章列表（$0.02/次）。",
+        "en_desc": "List historical published articles of a WeChat Official Account.",
+        "zh_desc": "获取微信公众号历史群发文章列表。",
         "params": [
             ("id", "Official Account ID / biz / name", "公众号 ID / biz / 名称", True),
             ("cursor", "Pagination cursor", "翻页游标", False),
@@ -146,8 +151,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "wechat_mp.articles.get",
         "en_label": "WeChat MP: Get Article Full Text",
         "zh_label": "微信公众号：文章正文提取",
-        "en_desc": "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL ($0.02/call).",
-        "zh_desc": "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间（$0.02/次）。",
+        "en_desc": "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL.",
+        "zh_desc": "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间。",
         "params": [("url", "WeChat article URL", "公众号文章链接", True)],
     },
     {
@@ -155,8 +160,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "wechat_mp.articles.stats",
         "en_label": "WeChat MP: Article Read & Like Stats",
         "zh_label": "微信公众号：阅读点赞在看数据",
-        "en_desc": "Fetch read count, likes, wows, shares, and comment counts for a WeChat article ($0.02/call).",
-        "zh_desc": "查询微信公众号文章阅读数、点赞、在看、分享与评论数（$0.02/次）。",
+        "en_desc": "Fetch read count, likes, wows, shares, and comment counts for a WeChat article.",
+        "zh_desc": "查询微信公众号文章阅读数、点赞、在看、分享与评论数。",
         "params": [("url", "WeChat article URL", "公众号文章链接", True)],
     },
     {
@@ -164,8 +169,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "wechat_channels.videos.search",
         "en_label": "WeChat Channels: Search Videos",
         "zh_label": "微信视频号：搜索视频",
-        "en_desc": "Search public WeChat Channels short videos by keyword ($0.02/call).",
-        "zh_desc": "按关键词搜索微信视频号公开视频（$0.02/次）。",
+        "en_desc": "Search public WeChat Channels short videos by keyword.",
+        "zh_desc": "按关键词搜索微信视频号公开视频。",
         "params": [
             ("keyword", "Keyword", "关键词", True),
             ("cursor", "Pagination cursor", "翻页游标", False),
@@ -176,8 +181,8 @@ ENDPOINT_TOOLS = [
         "endpoint": "youtube.videos.transcript.get",
         "en_label": "YouTube: Get Video Transcript",
         "zh_label": "YouTube：提取视频字幕",
-        "en_desc": "Extract timestamped transcript text from a public YouTube video ($0.006/call).",
-        "zh_desc": "提取公开 YouTube 视频带时间戳字幕文本（$0.006/次）。",
+        "en_desc": "Extract timestamped transcript text from a public YouTube video.",
+        "zh_desc": "提取公开 YouTube 视频带时间戳字幕文本。",
         "params": [("id", "YouTube video ID or URL", "YouTube 视频 ID 或链接", True)],
     },
 ]
@@ -197,9 +202,9 @@ def render_yaml(spec: dict) -> str:
         f"    zh_Hans: {json.dumps(spec['zh_label'], ensure_ascii=False)}",
         "description:",
         "  human:",
-        f"    en_US: {json.dumps(spec['en_desc'], ensure_ascii=False)}",
-        f"    zh_Hans: {json.dumps(spec['zh_desc'], ensure_ascii=False)}",
-        f"  llm: {json.dumps(spec['en_desc'], ensure_ascii=False)}",
+        f"    en_US: {json.dumps(spec['en_desc'] + ' ' + BILLING_EN, ensure_ascii=False)}",
+        f"    zh_Hans: {json.dumps(spec['zh_desc'] + BILLING_ZH, ensure_ascii=False)}",
+        f"  llm: {json.dumps(spec['en_desc'] + ' ' + BILLING_EN, ensure_ascii=False)}",
         "parameters:",
     ]
     if not spec["params"]:
@@ -254,9 +259,9 @@ def main() -> None:
     zh_Hans: 搜索 FeedMCP 接口与单价（免费）
 description:
   human:
-    en_US: Search all 193 FeedMCP endpoints across 21 platforms and check exact per-call USD prices. Always free.
-    zh_Hans: 按关键词搜索 FeedMCP 全部 21 平台 193 个接口与精确单价，完全免费。
-  llm: "Search FeedMCP's 193 endpoints across 21 platforms (Xiaohongshu, Douyin, WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, LinkedIn, Meta/Google Ads) and get parameter names and USD prices. Free."
+    en_US: Search all FeedMCP endpoints across 21 platforms and check current per-call USD prices. Always free.
+    zh_Hans: 按关键词搜索 FeedMCP 21 个平台的全部接口与当前单价，完全免费。
+  llm: "Search all FeedMCP endpoints across 21 platforms (Xiaohongshu, Douyin, WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, LinkedIn, Meta/Google Ads) and get parameter names and current USD prices. Free."
 parameters:
   - name: query
     type: string
@@ -303,7 +308,7 @@ class FindEndpointTool(base.FeedMCPTool):
         encoding="utf-8",
     )
 
-    # Special tool 2: call_endpoint (universal 193-endpoint caller)
+    # Special tool 2: call_endpoint (universal endpoint caller)
     (TOOLS_DIR / "call_endpoint.yaml").write_text(
         """identity:
   name: call_endpoint
@@ -313,8 +318,8 @@ class FindEndpointTool(base.FeedMCPTool):
     zh_Hans: 调用任意 FeedMCP 接口
 description:
   human:
-    en_US: Call any of the 193 FeedMCP endpoints by ID with JSON parameters. Pay per call from $0.0003; failed calls are free.
-    zh_Hans: 通过接口编号与 JSON 参数调用全部 193 个 FeedMCP 接口。按次计费 $0.0003 起，失败不收费。
+    en_US: Call any FeedMCP endpoint by ID with JSON parameters. Pay per call; failed calls are free. Look up current prices with the free find_endpoint tool.
+    zh_Hans: 通过接口编号与 JSON 参数调用任意 FeedMCP 接口。按次计费，失败不收费，当前单价可用免费的 find_endpoint 工具查询。
   llm: "Call any FeedMCP endpoint by its dotted ID (e.g. bilibili.videos.search, weibo.trends.list, meta.ads.search) with a JSON object of query parameters. Discover endpoint IDs and prices first using find_endpoint."
 parameters:
   - name: endpoint
@@ -411,8 +416,8 @@ class CallEndpointTool(base.FeedMCPTool):
     en_US: FeedMCP Social & Market Data
     zh_Hans: FeedMCP 社媒与内容数据
   description:
-    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms (193 endpoints). Pay per call from $0.0003; failed calls are free.
-    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 平台 193 个公开数据接口。按次计费，失败不收费。
+    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms. Pay per call; failed calls are free.
+    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 个平台的公开数据接口。按次计费，失败不收费。
   icon: icon.png
   tags:
     - social

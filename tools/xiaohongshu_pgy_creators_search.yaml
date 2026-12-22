@@ -6,9 +6,9 @@ identity:
     zh_Hans: "小红书蒲公英：搜索博主"
 description:
   human:
-    en_US: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians ($0.04/call)."
-    zh_Hans: "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数（$0.04/次）。"
-  llm: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians ($0.04/call)."
+    en_US: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Find Xiaohongshu bloggers on PGY with followers, picture/video rates, and read/engagement medians. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: keyword
     type: string

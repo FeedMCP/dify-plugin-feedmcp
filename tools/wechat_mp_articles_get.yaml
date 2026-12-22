@@ -6,9 +6,9 @@ identity:
     zh_Hans: "微信公众号：文章正文提取"
 description:
   human:
-    en_US: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL ($0.02/call)."
-    zh_Hans: "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间（$0.02/次）。"
-  llm: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL ($0.02/call)."
+    en_US: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL. Billed per call; look up the current price with the free find_endpoint tool."
 parameters:
   - name: url
     type: string
