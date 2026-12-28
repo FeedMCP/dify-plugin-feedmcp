@@ -6,7 +6,7 @@
 
 1. 在 [FeedMCP 控制台](https://feedmcp.com/zh/console/keys/?utm_source=dify&utm_medium=plugin)创建 API Key（以 `fmk_live_` 开头），注册送 $0.10 试用额度，不用绑卡。
 2. 在 Dify 插件市场安装本插件。
-3. 打开插件，点「授权」，粘贴 Key。Dify 会发一次免费请求来检查 Key。
+3. 打开插件，点「API Key 授权配置」，粘贴 Key。Dify 会发一次免费请求来检查 Key。
 
 ## 可以用来做什么
 

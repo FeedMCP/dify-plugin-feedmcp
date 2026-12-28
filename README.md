@@ -2,13 +2,13 @@
 
 Search and read public data from **TikTok, YouTube, Instagram, X (Twitter), Reddit, Xiaohongshu (RedNote), Douyin, WeChat, Weibo, Bilibili, Zhihu** and more in Dify workflows, chatflows, and agents. One API key covers 21 platforms.
 
-> [Get an API key ($0.10 free trial, no card)](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin) · [Documentation](https://feedmcp.com/docs/?utm_source=dify&utm_medium=plugin) · [Simplified Chinese README](./readme/README_zh_Hans.md) · [Source repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
+> [Get an API key ($0.10 free trial, no card)](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin) · [Documentation](https://feedmcp.com/docs/?utm_source=dify&utm_medium=plugin)
 
 ## Set up in 3 steps
 
 1. Create an API key (`fmk_live_...`) in the [FeedMCP console](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin). New accounts get $0.10 of trial credit.
 2. Install this plugin from the Dify Marketplace.
-3. Open the plugin, click **Authorize**, and paste the key. Dify checks it with a free request.
+3. Open the plugin, click **API Key Authorization Configuration**, and paste the key. Dify checks it with a free request.
 
 ## What you can build
 
@@ -48,4 +48,4 @@ Kuaishou, Threads, LinkedIn, Facebook, Pinterest, Telegram, and the Meta and Goo
 
 ## License
 
-MIT
+MIT · [Source](https://github.com/FeedMCP/dify-plugin-feedmcp)
