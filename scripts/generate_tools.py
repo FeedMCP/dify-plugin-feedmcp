@@ -710,7 +710,7 @@ class CallEndpointTool(base.FeedMCPTool):
   tags:
     - social
     - search
-    - videos
+    - business
 credentials_for_provider:
   api_key:
     type: secret-input

@@ -11,7 +11,7 @@ identity:
   tags:
     - social
     - search
-    - videos
+    - business
 credentials_for_provider:
   api_key:
     type: secret-input
