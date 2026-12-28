@@ -15,12 +15,12 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "WeChat article URL"
-      zh_Hans: "公众号文章链接"
+      en_US: "Article link (mp.weixin.qq.com/s/…)"
+      zh_Hans: "文章链接（mp.weixin.qq.com/s/…）"
     human_description:
-      en_US: "WeChat article URL"
-      zh_Hans: "公众号文章链接"
-    llm_description: "WeChat article URL"
+      en_US: "Article link (mp.weixin.qq.com/s/…)"
+      zh_Hans: "文章链接（mp.weixin.qq.com/s/…）"
+    llm_description: "Article link (mp.weixin.qq.com/s/…)"
 extra:
   python:
     source: tools/wechat_mp_articles_get.py

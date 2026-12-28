@@ -26,12 +26,12 @@ parameters:
     required: false
     form: llm
     label:
-      en_US: "Note URL"
-      zh_Hans: "笔记链接"
+      en_US: "Note link or share link"
+      zh_Hans: "笔记链接或分享链接"
     human_description:
-      en_US: "Note URL"
-      zh_Hans: "笔记链接"
-    llm_description: "Note URL"
+      en_US: "Note link or share link"
+      zh_Hans: "笔记链接或分享链接"
+    llm_description: "Note link or share link"
 extra:
   python:
     source: tools/xiaohongshu_notes_get.py

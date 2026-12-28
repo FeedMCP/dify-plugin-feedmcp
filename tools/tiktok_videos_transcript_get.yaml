@@ -1,0 +1,37 @@
+identity:
+  name: tiktok_videos_transcript_get
+  author: feedmcp
+  label:
+    en_US: "TikTok: Get Video Transcript"
+    zh_Hans: "TikTok：提取视频字幕"
+description:
+  human:
+    en_US: "Get what is said in a TikTok video as full text and timed segments. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "提取 TikTok 视频的口播全文和带时间的分段。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Get what is said in a TikTok video as full text and timed segments. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: url
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video link with the author handle (tiktok.com/@user/video/number; the url in video results)"
+      zh_Hans: "视频链接（要带作者用户名，例如 tiktok.com/@用户名/video/数字；视频详情和搜索结果里的 url 就是）"
+    human_description:
+      en_US: "Video link with the author handle (tiktok.com/@user/video/number; the url in video results)"
+      zh_Hans: "视频链接（要带作者用户名，例如 tiktok.com/@用户名/video/数字；视频详情和搜索结果里的 url 就是）"
+    llm_description: "Video link with the author handle (tiktok.com/@user/video/number; the url in video results)"
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
+      zh_Hans: "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕"
+    human_description:
+      en_US: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
+      zh_Hans: "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕"
+    llm_description: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
+extra:
+  python:
+    source: tools/tiktok_videos_transcript_get.py

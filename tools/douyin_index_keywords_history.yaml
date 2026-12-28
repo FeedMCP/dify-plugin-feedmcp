@@ -15,34 +15,45 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "Keywords (comma-separated)"
-      zh_Hans: "关键词（逗号分隔）"
+      en_US: "Up to five keywords, separated by commas"
+      zh_Hans: "关键词，最多 5 个，用逗号隔开"
     human_description:
-      en_US: "Keywords (comma-separated)"
-      zh_Hans: "关键词（逗号分隔）"
-    llm_description: "Keywords (comma-separated)"
+      en_US: "Up to five keywords, separated by commas"
+      zh_Hans: "关键词，最多 5 个，用逗号隔开"
+    llm_description: "Up to five keywords, separated by commas"
   - name: start_date
     type: string
     required: false
     form: llm
     label:
-      en_US: "Start date (YYYY-MM-DD)"
-      zh_Hans: "开始日期"
+      en_US: "Start date, YYYYMMDD or YYYY-MM-DD; defaults to the last 30 days"
+      zh_Hans: "开始日期，YYYYMMDD 或 YYYY-MM-DD；不传就是最近 30 天"
     human_description:
-      en_US: "Start date (YYYY-MM-DD)"
-      zh_Hans: "开始日期"
-    llm_description: "Start date (YYYY-MM-DD)"
+      en_US: "Start date, YYYYMMDD or YYYY-MM-DD; defaults to the last 30 days"
+      zh_Hans: "开始日期，YYYYMMDD 或 YYYY-MM-DD；不传就是最近 30 天"
+    llm_description: "Start date, YYYYMMDD or YYYY-MM-DD; defaults to the last 30 days"
   - name: end_date
     type: string
     required: false
     form: llm
     label:
-      en_US: "End date (YYYY-MM-DD)"
-      zh_Hans: "结束日期"
+      en_US: "End date, default yesterday"
+      zh_Hans: "结束日期，默认昨天"
     human_description:
-      en_US: "End date (YYYY-MM-DD)"
-      zh_Hans: "结束日期"
-    llm_description: "End date (YYYY-MM-DD)"
+      en_US: "End date, default yesterday"
+      zh_Hans: "结束日期，默认昨天"
+    llm_description: "End date, default yesterday"
+  - name: region
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Only these provinces, comma separated; nationwide by default"
+      zh_Hans: "只看这些省份，逗号隔开，例如 北京,上海；不传是全国"
+    human_description:
+      en_US: "Only these provinces, comma separated; nationwide by default"
+      zh_Hans: "只看这些省份，逗号隔开，例如 北京,上海；不传是全国"
+    llm_description: "Only these provinces, comma separated; nationwide by default"
 extra:
   python:
     source: tools/douyin_index_keywords_history.py

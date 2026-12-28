@@ -1,0 +1,48 @@
+identity:
+  name: tiktok_videos_comments_list
+  author: feedmcp
+  label:
+    en_US: "TikTok: List Video Comments"
+    zh_Hans: "TikTok：视频评论列表"
+description:
+  human:
+    en_US: "List public comments on a TikTok video: text, time, commenter, likes, and reply count. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "拉取 TikTok 视频评论：内容、时间、评论者、点赞数和回复数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List public comments on a TikTok video: text, time, commenter, likes, and reply count. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    human_description:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    llm_description: "Video ID"
+  - name: limit
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Items per page, default 20, at most 50"
+      zh_Hans: "每页条数，默认 20，最多 50"
+    human_description:
+      en_US: "Items per page, default 20, at most 50"
+      zh_Hans: "每页条数，默认 20，最多 50"
+    llm_description: "Items per page, default 20, at most 50"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/tiktok_videos_comments_list.py

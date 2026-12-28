@@ -43,7 +43,7 @@ class FeedMCPClient:
     def _headers(self, *, require_auth: bool = False, max_price: str | None = None) -> dict[str, str]:
         headers = {
             "Accept": "application/json",
-            "User-Agent": "dify-plugin-feedmcp/0.1.1",
+            "User-Agent": "dify-plugin-feedmcp/0.1.2",
         }
         if self.api_key:
             headers["Authorization"] = (
@@ -64,12 +64,17 @@ class FeedMCPClient:
         max_price: str | None = None,
     ) -> dict[str, Any]:
         clean = {k: v for k, v in (params or {}).items() if v is not None and v != ""}
-        with httpx.Client(base_url=self.base_url, timeout=self.timeout, transport=self._transport) as client:
-            resp = client.get(
-                path,
-                params=clean,
-                headers=self._headers(require_auth=require_auth, max_price=max_price),
-            )
+        headers = self._headers(require_auth=require_auth, max_price=max_price)
+        try:
+            with httpx.Client(base_url=self.base_url, timeout=self.timeout, transport=self._transport) as client:
+                resp = client.get(path, params=clean, headers=headers)
+        except httpx.TimeoutException:
+            raise FeedMCPError("FeedMCP did not answer in time. Try again.", code="timeout") from None
+        except httpx.HTTPError:
+            raise FeedMCPError(
+                f"Could not reach {self.base_url}. If you self-host Dify, allow outbound HTTPS to it.",
+                code="network_error",
+            ) from None
         try:
             body = resp.json()
         except Exception:

@@ -1,0 +1,37 @@
+identity:
+  name: x_users_posts_list
+  author: feedmcp
+  label:
+    en_US: "X (Twitter): List Account Posts"
+    zh_Hans: "X（推特）：账号帖子列表"
+description:
+  human:
+    en_US: "List the public posts of an X (Twitter) account, newest first. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "获取 X（推特）账号发布的帖子，从新到旧。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List the public posts of an X (Twitter) account, newest first. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Username (without the @)"
+      zh_Hans: "用户名（不带 @）"
+    human_description:
+      en_US: "Username (without the @)"
+      zh_Hans: "用户名（不带 @）"
+    llm_description: "Username (without the @)"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/x_users_posts_list.py

@@ -1,0 +1,48 @@
+identity:
+  name: youtube_videos_comments_list
+  author: feedmcp
+  label:
+    en_US: "YouTube: List Video Comments"
+    zh_Hans: "YouTube：视频评论列表"
+description:
+  human:
+    en_US: "List public comments on a YouTube video, top or newest first. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "拉取 YouTube 视频评论，可按热门或最新排序。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List public comments on a YouTube video, top or newest first. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    human_description:
+      en_US: "Video ID"
+      zh_Hans: "视频 ID"
+    llm_description: "Video ID"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Order: top or newest"
+      zh_Hans: "排序：top 热门、newest 最新"
+    human_description:
+      en_US: "Order: top or newest"
+      zh_Hans: "排序：top 热门、newest 最新"
+    llm_description: "Order: top or newest"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/youtube_videos_comments_list.py

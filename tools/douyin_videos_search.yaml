@@ -15,34 +15,34 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "Keyword"
-      zh_Hans: "关键词"
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
     human_description:
-      en_US: "Keyword"
-      zh_Hans: "关键词"
-    llm_description: "Keyword"
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
   - name: sort
     type: string
     required: false
     form: llm
     label:
-      en_US: "Sort order"
-      zh_Hans: "排序方式"
+      en_US: "Order: general, likes or latest"
+      zh_Hans: "排序：general 综合、likes 最多点赞、latest 最新"
     human_description:
-      en_US: "Sort order"
-      zh_Hans: "排序方式"
-    llm_description: "Sort order"
+      en_US: "Order: general, likes or latest"
+      zh_Hans: "排序：general 综合、likes 最多点赞、latest 最新"
+    llm_description: "Order: general, likes or latest"
   - name: time
     type: string
     required: false
     form: llm
     label:
-      en_US: "Time window"
-      zh_Hans: "时间范围"
+      en_US: "Published within: any, day, week or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内"
     human_description:
-      en_US: "Time window"
-      zh_Hans: "时间范围"
-    llm_description: "Time window"
+      en_US: "Published within: any, day, week or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内"
+    llm_description: "Published within: any, day, week or half_year"
   - name: cursor
     type: string
     required: false

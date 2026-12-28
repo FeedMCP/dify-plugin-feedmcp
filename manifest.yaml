@@ -1,13 +1,13 @@
-version: 0.1.1
+version: 0.1.2
 type: plugin
 author: feedmcp
 name: feedmcp
 label:
-  en_US: FeedMCP Social & Market Data
-  zh_Hans: FeedMCP 社媒与内容数据
+  en_US: "FeedMCP: TikTok, YouTube, X & RedNote Data"
+  zh_Hans: "FeedMCP 小红书、抖音、公众号、TikTok 数据"
 description:
-  en_US: "Public social media, creator marketing, ad library, and search trend data across 21 global and Chinese platforms (Xiaohongshu + PGY, Douyin + Xingtu & Ocean Engine Index, WeChat MP/Channels/Search, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X, Instagram, Reddit, Meta/Google Ads). Pay per call; failed calls are free."
-  zh_Hans: "一把 FeedMCP Key 接入小红书（含蒲公英）、抖音（含星图与巨量算数）、微信公众号/视频号/搜一搜、微博、B站、知乎、快手以及 TikTok、YouTube、X、Instagram、Reddit 等 21 个平台的公开数据接口。内置 17 个高频工具，并可调用全部 FeedMCP 接口，免平台账号登录，按次计费、失败不收费。"
+  en_US: "Search TikTok, YouTube, Instagram, X (Twitter), Reddit, and Xiaohongshu (RedNote) posts, then read comments, transcripts, profiles, and trends. Also covers Douyin, WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, Threads, LinkedIn, and the Meta and Google ad libraries. One API key for 21 platforms, no platform logins or cookies. Pay per call, failed calls are free, and new accounts get $0.10 of trial credit."
+  zh_Hans: "搜小红书笔记、抖音视频和公众号文章，拉评论，看热搜，查公众号阅读数和达人报价。视频号、微博、B站、知乎、快手，以及 TikTok、YouTube、Instagram、X（推特）、Reddit 的公开数据也能取，包括视频字幕。一个 FeedMCP Key 接入 21 个平台，不用登录平台账号，也不用 Cookie。按次计费，失败不收费，注册送 $0.10 试用额度。"
 icon: icon.png
 created_at: "2026-12-05T18:00:00Z"
 resource:
@@ -28,7 +28,7 @@ meta:
 tags:
   - social
   - search
-  - business
+  - videos
 privacy: PRIVACY.md
 repo: https://github.com/FeedMCP/dify-plugin-feedmcp
 contact: support@feedmcp.com

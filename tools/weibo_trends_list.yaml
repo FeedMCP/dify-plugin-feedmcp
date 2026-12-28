@@ -1,0 +1,26 @@
+identity:
+  name: weibo_trends_list
+  author: feedmcp
+  label:
+    en_US: "Weibo: Trending Searches"
+    zh_Hans: "微博：热搜榜"
+description:
+  human:
+    en_US: "Get the current Weibo trending searches with rank, heat, and label, overall or by category. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "获取微博实时热搜榜，带排名、热度和标签，可按分类查看。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Get the current Weibo trending searches with rank, heat, and label, overall or by category. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: category
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Category: realtime, social, entertainment, tech, life, sports or games"
+      zh_Hans: "分类：realtime 实时热搜、social 社会、entertainment 文娱、tech 科技、life 生活、sports 体育、games 游戏"
+    human_description:
+      en_US: "Category: realtime, social, entertainment, tech, life, sports or games"
+      zh_Hans: "分类：realtime 实时热搜、social 社会、entertainment 文娱、tech 科技、life 生活、sports 体育、games 游戏"
+    llm_description: "Category: realtime, social, entertainment, tech, life, sports or games"
+extra:
+  python:
+    source: tools/weibo_trends_list.py

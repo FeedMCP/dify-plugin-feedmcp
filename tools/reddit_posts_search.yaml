@@ -1,0 +1,59 @@
+identity:
+  name: reddit_posts_search
+  author: feedmcp
+  label:
+    en_US: "Reddit: Search Posts"
+    zh_Hans: "Reddit：搜索帖子"
+description:
+  human:
+    en_US: "Search public posts across Reddit by keyword, with score, comment count, and subreddit. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "全站搜索 Reddit 帖子，带得分、评论数和所在版块。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public posts across Reddit by keyword, with score, comment count, and subreddit. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Sort: relevance, hot, top, new or comments"
+      zh_Hans: "排序：relevance 相关、hot 热门、top 得分最高、new 最新、comments 评论最多"
+    human_description:
+      en_US: "Sort: relevance, hot, top, new or comments"
+      zh_Hans: "排序：relevance 相关、hot 热门、top 得分最高、new 最新、comments 评论最多"
+    llm_description: "Sort: relevance, hot, top, new or comments"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Posted within: all, year, month, week, day or hour"
+      zh_Hans: "发布时间范围：all 不限、year、month、week、day、hour"
+    human_description:
+      en_US: "Posted within: all, year, month, week, day or hour"
+      zh_Hans: "发布时间范围：all 不限、year、month、week、day、hour"
+    llm_description: "Posted within: all, year, month, week, day or hour"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/reddit_posts_search.py

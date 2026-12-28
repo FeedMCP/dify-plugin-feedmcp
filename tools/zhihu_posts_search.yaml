@@ -1,0 +1,37 @@
+identity:
+  name: zhihu_posts_search
+  author: feedmcp
+  label:
+    en_US: "Zhihu: Search Answers & Articles"
+    zh_Hans: "知乎：搜索回答与文章"
+description:
+  human:
+    en_US: "Search public Zhihu answers and articles by keyword, with upvotes and comment counts. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索知乎回答和文章，带赞同数和评论数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public Zhihu answers and articles by keyword, with upvotes and comment counts. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/zhihu_posts_search.py

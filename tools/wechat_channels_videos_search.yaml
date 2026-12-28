@@ -15,12 +15,45 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "Keyword"
-      zh_Hans: "关键词"
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
     human_description:
-      en_US: "Keyword"
-      zh_Hans: "关键词"
-    llm_description: "Keyword"
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "relevance, latest or hot"
+      zh_Hans: "relevance 相关、latest 最新、hot 最热"
+    human_description:
+      en_US: "relevance, latest or hot"
+      zh_Hans: "relevance 相关、latest 最新、hot 最热"
+    llm_description: "relevance, latest or hot"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Published within: any, day, week or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内"
+    human_description:
+      en_US: "Published within: any, day, week or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内"
+    llm_description: "Published within: any, day, week or half_year"
+  - name: duration
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Length: all, short (under 5 min), medium (5–10 min) or long (20 min+)"
+      zh_Hans: "时长：all 不限、short 5 分钟内、medium 5–10 分钟、long 20 分钟以上"
+    human_description:
+      en_US: "Length: all, short (under 5 min), medium (5–10 min) or long (20 min+)"
+      zh_Hans: "时长：all 不限、short 5 分钟内、medium 5–10 分钟、long 20 分钟以上"
+    llm_description: "Length: all, short (under 5 min), medium (5–10 min) or long (20 min+)"
   - name: cursor
     type: string
     required: false

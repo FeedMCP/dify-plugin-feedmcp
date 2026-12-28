@@ -15,12 +15,12 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "Xingtu creator ID"
-      zh_Hans: "星图达人 ID"
+      en_US: "Xingtu creator ID (from douyin.xingtu.creators.lookup or the creator search)"
+      zh_Hans: "星图达人 ID（用 douyin.xingtu.creators.lookup 从抖音账号换，或者从达人搜索里拿）"
     human_description:
-      en_US: "Xingtu creator ID"
-      zh_Hans: "星图达人 ID"
-    llm_description: "Xingtu creator ID"
+      en_US: "Xingtu creator ID (from douyin.xingtu.creators.lookup or the creator search)"
+      zh_Hans: "星图达人 ID（用 douyin.xingtu.creators.lookup 从抖音账号换，或者从达人搜索里拿）"
+    llm_description: "Xingtu creator ID (from douyin.xingtu.creators.lookup or the creator search)"
 extra:
   python:
     source: tools/douyin_xingtu_creators_rates_get.py

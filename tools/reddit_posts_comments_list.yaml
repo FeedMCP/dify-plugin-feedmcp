@@ -1,0 +1,48 @@
+identity:
+  name: reddit_posts_comments_list
+  author: feedmcp
+  label:
+    en_US: "Reddit: List Post Comments"
+    zh_Hans: "Reddit：帖子评论列表"
+description:
+  human:
+    en_US: "List top-level comments under a Reddit post: text, time, author, and score. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "拉取 Reddit 帖子的一级评论：内容、时间、作者和得分。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List top-level comments under a Reddit post: text, time, author, and score. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Post link"
+      zh_Hans: "帖子链接"
+    human_description:
+      en_US: "Post link"
+      zh_Hans: "帖子链接"
+    llm_description: "Post link"
+  - name: id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Post ID"
+      zh_Hans: "帖子 ID"
+    human_description:
+      en_US: "Post ID"
+      zh_Hans: "帖子 ID"
+    llm_description: "Post ID"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/reddit_posts_comments_list.py

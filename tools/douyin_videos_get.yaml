@@ -1,0 +1,26 @@
+identity:
+  name: douyin_videos_get
+  author: feedmcp
+  label:
+    en_US: "Douyin: Get Video Detail"
+    zh_Hans: "抖音：视频详情"
+description:
+  human:
+    en_US: "Fetch caption, hashtags, author, and play, like, comment, share, and save counts for one Douyin video. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "获取单条抖音视频的文案、话题、作者，以及播放、点赞、评论、分享、收藏数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Fetch caption, hashtags, author, and play, like, comment, share, and save counts for one Douyin video. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Video ID (the number after /video/)"
+      zh_Hans: "作品 ID（视频链接 /video/ 后面的数字）"
+    human_description:
+      en_US: "Video ID (the number after /video/)"
+      zh_Hans: "作品 ID（视频链接 /video/ 后面的数字）"
+    llm_description: "Video ID (the number after /video/)"
+extra:
+  python:
+    source: tools/douyin_videos_get.py

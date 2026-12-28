@@ -1,0 +1,70 @@
+identity:
+  name: tiktok_videos_search
+  author: feedmcp
+  label:
+    en_US: "TikTok: Search Videos"
+    zh_Hans: "TikTok：搜索视频"
+description:
+  human:
+    en_US: "Search public TikTok videos by keyword, by relevance or most liked, within a time range and region. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索 TikTok 视频，可按相关度或点赞排序，限定时间和地区。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public TikTok videos by keyword, by relevance or most liked, within a time range and region. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Order: relevance or likes"
+      zh_Hans: "排序：relevance 相关度、likes 最多点赞"
+    human_description:
+      en_US: "Order: relevance or likes"
+      zh_Hans: "排序：relevance 相关度、likes 最多点赞"
+    llm_description: "Order: relevance or likes"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Published within: any, day, week, month, quarter or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、month 一个月内、quarter 三个月内、half_year 半年内"
+    human_description:
+      en_US: "Published within: any, day, week, month, quarter or half_year"
+      zh_Hans: "发布时间：any 不限、day 一天内、week 一周内、month 一个月内、quarter 三个月内、half_year 半年内"
+    llm_description: "Published within: any, day, week, month, quarter or half_year"
+  - name: region
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Region as a two-letter country code, such as US, GB or JP"
+      zh_Hans: "地区，两位国家代码，例如 US、GB、JP"
+    human_description:
+      en_US: "Region as a two-letter country code, such as US, GB or JP"
+      zh_Hans: "地区，两位国家代码，例如 US、GB、JP"
+    llm_description: "Region as a two-letter country code, such as US, GB or JP"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/tiktok_videos_search.py

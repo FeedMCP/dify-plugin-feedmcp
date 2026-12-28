@@ -16,11 +16,22 @@ parameters:
     form: llm
     label:
       en_US: "Video ID"
-      zh_Hans: "视频 ID"
+      zh_Hans: "作品 ID"
     human_description:
       en_US: "Video ID"
-      zh_Hans: "视频 ID"
+      zh_Hans: "作品 ID"
     llm_description: "Video ID"
+  - name: limit
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Items per page, default 20, at most 50"
+      zh_Hans: "每页条数，默认 20，最多 50"
+    human_description:
+      en_US: "Items per page, default 20, at most 50"
+      zh_Hans: "每页条数，默认 20，最多 50"
+    llm_description: "Items per page, default 20, at most 50"
   - name: cursor
     type: string
     required: false

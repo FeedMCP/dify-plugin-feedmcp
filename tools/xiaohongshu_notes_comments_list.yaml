@@ -12,7 +12,7 @@ description:
 parameters:
   - name: id
     type: string
-    required: true
+    required: false
     form: llm
     label:
       en_US: "Note ID"
@@ -21,6 +21,28 @@ parameters:
       en_US: "Note ID"
       zh_Hans: "笔记 ID"
     llm_description: "Note ID"
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Note link or share link"
+      zh_Hans: "笔记链接或分享链接"
+    human_description:
+      en_US: "Note link or share link"
+      zh_Hans: "笔记链接或分享链接"
+    llm_description: "Note link or share link"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Order: default, latest or likes"
+      zh_Hans: "排序：default 默认、latest 最新、likes 最多点赞"
+    human_description:
+      en_US: "Order: default, latest or likes"
+      zh_Hans: "排序：default 默认、latest 最新、likes 最多点赞"
+    llm_description: "Order: default, latest or likes"
   - name: cursor
     type: string
     required: false

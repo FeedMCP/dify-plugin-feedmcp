@@ -1,0 +1,48 @@
+identity:
+  name: x_posts_search
+  author: feedmcp
+  label:
+    en_US: "X (Twitter): Search Posts"
+    zh_Hans: "X（推特）：搜索帖子"
+description:
+  human:
+    en_US: "Search public X (Twitter) posts by keyword, top or latest, with engagement counts. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索 X（推特）帖子，可看热门或最新，带互动数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public X (Twitter) posts by keyword, top or latest, with engagement counts. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search query; X advanced search works, such as from:NASA or \"exact phrase\""
+      zh_Hans: "搜索词，支持 X 的高级搜索写法，例如 from:NASA、\"exact phrase\""
+    human_description:
+      en_US: "Search query; X advanced search works, such as from:NASA or \"exact phrase\""
+      zh_Hans: "搜索词，支持 X 的高级搜索写法，例如 from:NASA、\"exact phrase\""
+    llm_description: "Search query; X advanced search works, such as from:NASA or \"exact phrase\""
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Order: top or latest"
+      zh_Hans: "排序：top 热门、latest 最新"
+    human_description:
+      en_US: "Order: top or latest"
+      zh_Hans: "排序：top 热门、latest 最新"
+    llm_description: "Order: top or latest"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/x_posts_search.py

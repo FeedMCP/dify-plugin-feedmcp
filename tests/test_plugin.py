@@ -28,7 +28,9 @@ class TestDifyPluginFeedMCP(unittest.TestCase):
 
         provider = yaml.safe_load((ROOT / "provider" / "feedmcp.yaml").read_text(encoding="utf-8"))
         self.assertEqual(provider["identity"]["name"], "feedmcp")
-        self.assertGreaterEqual(len(provider["tools"]), 17)
+        self.assertGreaterEqual(len(provider["tools"]), 38)
+        self.assertEqual(manifest["label"], provider["identity"]["label"])
+        self.assertEqual(manifest["tags"], provider["identity"]["tags"])
         for tool_rel in provider["tools"]:
             tool_path = ROOT / tool_rel
             self.assertTrue(tool_path.exists(), f"missing {tool_rel}")
@@ -92,6 +94,32 @@ class TestDifyPluginFeedMCP(unittest.TestCase):
         with self.assertRaises(FeedMCPError) as ctx:
             client.call("douyin.trends.list")
         self.assertEqual(ctx.exception.status_code, 401)
+
+    def test_network_failures_become_readable_errors(self) -> None:
+        def refuse(request: httpx.Request) -> httpx.Response:
+            raise httpx.ConnectError("refused", request=request)
+
+        with self.assertRaises(FeedMCPError) as ctx:
+            FeedMCPClient("fmk_test_key", transport=httpx.MockTransport(refuse)).account()
+        self.assertEqual(ctx.exception.code, "network_error")
+        self.assertIn("api.feedmcp.com", str(ctx.exception))
+
+    def test_tool_params_match_live_catalog(self) -> None:
+        catalog = {e["id"]: e for e in FeedMCPClient("")._get("/v1/catalog")["endpoints"]}
+        provider = yaml.safe_load((ROOT / "provider" / "feedmcp.yaml").read_text(encoding="utf-8"))
+        for tool_rel in provider["tools"]:
+            source = (ROOT / tool_rel).with_suffix(".py").read_text(encoding="utf-8")
+            endpoint = re.search(r"endpoint_id = '([^']+)'", source)
+            if not endpoint:
+                continue
+            self.assertIn(endpoint[1], catalog, tool_rel)
+            known = {p["name"]: bool(p.get("required")) for p in catalog[endpoint[1]]["params"]}
+            tool = yaml.safe_load((ROOT / tool_rel).read_text(encoding="utf-8"))
+            for param in tool["parameters"]:
+                self.assertIn(param["name"], known, f"{tool_rel}: {param['name']}")
+            needed = {name for name, required in known.items() if required}
+            declared = {p["name"] for p in tool["parameters"] if p["required"]}
+            self.assertLessEqual(needed, declared, tool_rel)
 
     def test_live_free_find(self) -> None:
         res = FeedMCPClient("").find("wechat")

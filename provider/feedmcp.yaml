@@ -2,16 +2,16 @@ identity:
   author: feedmcp
   name: feedmcp
   label:
-    en_US: FeedMCP Social & Market Data
-    zh_Hans: FeedMCP 社媒与内容数据
+    en_US: "FeedMCP: TikTok, YouTube, X & RedNote Data"
+    zh_Hans: "FeedMCP 小红书、抖音、公众号、TikTok 数据"
   description:
-    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms. Pay per call; failed calls are free.
-    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 个平台的公开数据接口。按次计费，失败不收费。
+    en_US: Search posts and videos, then read comments, transcripts, and trends on TikTok, YouTube, Instagram, X, Reddit, Xiaohongshu, Douyin, WeChat, and more. Pay per call; failed calls are free.
+    zh_Hans: 小红书、抖音、公众号、视频号、微博、B站、知乎、快手，以及 TikTok、YouTube、Instagram、X、Reddit 等 21 个平台的公开数据。按次计费，失败不收费。
   icon: icon.png
   tags:
     - social
     - search
-    - business
+    - videos
 credentials_for_provider:
   api_key:
     type: secret-input
@@ -25,7 +25,7 @@ credentials_for_provider:
     help:
       en_US: Create an API key in the FeedMCP console ($0.10 free trial, no card required).
       zh_Hans: 在 FeedMCP 控制台创建 Key（邮箱注册即送 $0.10 试用金，无需绑卡）。
-    url: https://feedmcp.com/console/keys/?utm_source=dify
+    url: https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin
 tools:
   - tools/find_endpoint.yaml
   - tools/call_endpoint.yaml
@@ -44,6 +44,27 @@ tools:
   - tools/wechat_mp_articles_stats.yaml
   - tools/wechat_channels_videos_search.yaml
   - tools/youtube_videos_transcript_get.yaml
+  - tools/tiktok_videos_search.yaml
+  - tools/tiktok_videos_comments_list.yaml
+  - tools/tiktok_users_videos_list.yaml
+  - tools/tiktok_videos_transcript_get.yaml
+  - tools/youtube_videos_search.yaml
+  - tools/youtube_videos_comments_list.yaml
+  - tools/instagram_reels_search.yaml
+  - tools/instagram_users_posts_list.yaml
+  - tools/x_posts_search.yaml
+  - tools/x_users_posts_list.yaml
+  - tools/reddit_posts_search.yaml
+  - tools/reddit_posts_comments_list.yaml
+  - tools/wechat_mp_articles_search.yaml
+  - tools/wechat_accounts_search.yaml
+  - tools/douyin_users_search.yaml
+  - tools/douyin_users_videos_list.yaml
+  - tools/douyin_videos_get.yaml
+  - tools/weibo_posts_search.yaml
+  - tools/weibo_trends_list.yaml
+  - tools/bilibili_videos_search.yaml
+  - tools/zhihu_posts_search.yaml
 extra:
   python:
     source: provider/feedmcp.py

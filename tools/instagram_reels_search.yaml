@@ -1,0 +1,37 @@
+identity:
+  name: instagram_reels_search
+  author: feedmcp
+  label:
+    en_US: "Instagram: Search Reels"
+    zh_Hans: "Instagram：搜索 Reels"
+description:
+  human:
+    en_US: "Search public Instagram reels by keyword, with plays, likes, comments, and shares. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索 Instagram Reels，带播放、点赞、评论和分享数。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public Instagram reels by keyword, with plays, likes, comments, and shares. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/instagram_reels_search.py

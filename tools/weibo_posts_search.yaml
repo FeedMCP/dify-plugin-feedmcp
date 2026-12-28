@@ -1,0 +1,37 @@
+identity:
+  name: weibo_posts_search
+  author: feedmcp
+  label:
+    en_US: "Weibo: Search Posts"
+    zh_Hans: "微博：搜索微博"
+description:
+  human:
+    en_US: "Search the latest public Weibo posts by keyword. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索最新微博。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search the latest public Weibo posts by keyword. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/weibo_posts_search.py

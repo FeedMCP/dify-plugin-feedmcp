@@ -24,10 +24,10 @@ ENDPOINT_TOOLS = [
         "en_desc": "Search public Xiaohongshu (RedNote) notes by keyword with sort, type, and time filters.",
         "zh_desc": "按关键词搜索小红书公开笔记，支持排序、图文/视频与时间筛选。",
         "params": [
-            ("keyword", "Keyword", "关键词", True),
-            ("sort", "Sort (general/latest/likes)", "排序（general/latest/likes）", False),
-            ("type", "Type (any/video/image)", "类型（any/video/image）", False),
-            ("time", "Time (any/day/week/half_year)", "时间范围", False),
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "Order: general, latest or likes", "排序：general 综合、latest 最新、likes 最多点赞", False),
+            ("type", "Note type: any, video or image", "笔记类型：any 不限、video 视频、image 图文", False),
+            ("time", "Published within: any, day, week or half_year", "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -40,7 +40,7 @@ ENDPOINT_TOOLS = [
         "zh_desc": "获取单篇小红书笔记正文、标签、作者与点赞/收藏/评论/分享数。",
         "params": [
             ("id", "Note ID", "笔记 ID", False),
-            ("url", "Note URL", "笔记链接", False),
+            ("url", "Note link or share link", "笔记链接或分享链接", False),
         ],
     },
     {
@@ -51,7 +51,9 @@ ENDPOINT_TOOLS = [
         "en_desc": "List public top-level comments on a Xiaohongshu note with pagination.",
         "zh_desc": "拉取小红书笔记评论区公开评论，支持游标翻页。",
         "params": [
-            ("id", "Note ID", "笔记 ID", True),
+            ("id", "Note ID", "笔记 ID", False),
+            ("url", "Note link or share link", "笔记链接或分享链接", False),
+            ("sort", "Order: default, latest or likes", "排序：default 默认、latest 最新、likes 最多点赞", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -64,7 +66,7 @@ ENDPOINT_TOOLS = [
         "zh_desc": "在蒲公英按关键词或昵称检索小红书博主报价、粉丝与阅读互动中位数。",
         "params": [
             ("keyword", "Keyword", "关键词", True),
-            ("by", "Match by (content/name)", "匹配方式（content/name）", False),
+            ("by", "content (match their notes) or name", "content 按笔记内容找、name 按昵称找", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -75,7 +77,9 @@ ENDPOINT_TOOLS = [
         "zh_label": "小红书蒲公英：关键词热度指标",
         "en_desc": "Retrieve PGY search volume, competition, and engagement metrics for a Xiaohongshu keyword.",
         "zh_desc": "获取小红书蒲公英关键词搜索量、竞争度与互动指标。",
-        "params": [("keyword", "Keyword", "关键词", True)],
+        "params": [
+            ("keyword", "Keyword", "关键词", True),
+        ],
     },
     {
         "name": "douyin_videos_search",
@@ -85,9 +89,9 @@ ENDPOINT_TOOLS = [
         "en_desc": "Search public Douyin videos by keyword with sort and time filters.",
         "zh_desc": "按关键词搜索抖音公开视频，支持排序与发布时间筛选。",
         "params": [
-            ("keyword", "Keyword", "关键词", True),
-            ("sort", "Sort order", "排序方式", False),
-            ("time", "Time window", "时间范围", False),
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "Order: general, likes or latest", "排序：general 综合、likes 最多点赞、latest 最新", False),
+            ("time", "Published within: any, day, week or half_year", "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -99,7 +103,8 @@ ENDPOINT_TOOLS = [
         "en_desc": "Fetch public comments on a Douyin video.",
         "zh_desc": "拉取抖音视频公开评论。",
         "params": [
-            ("id", "Video ID", "视频 ID", True),
+            ("id", "Video ID", "作品 ID", True),
+            ("limit", "Items per page, default 20, at most 50", "每页条数，默认 20，最多 50", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -110,7 +115,8 @@ ENDPOINT_TOOLS = [
         "zh_label": "抖音：实时热榜",
         "en_desc": "Fetch current Douyin hot search trending topics.",
         "zh_desc": "获取抖音实时热搜榜单。",
-        "params": [],
+        "params": [
+        ],
     },
     {
         "name": "douyin_xingtu_creators_rates_get",
@@ -119,7 +125,9 @@ ENDPOINT_TOOLS = [
         "zh_label": "抖音星图：达人报价",
         "en_desc": "Fetch Douyin Xingtu creator commercial pricing tiers by creator ID.",
         "zh_desc": "查询抖音星图达人不同视频时长档位的商单报价。",
-        "params": [("id", "Xingtu creator ID", "星图达人 ID", True)],
+        "params": [
+            ("id", "Xingtu creator ID (from douyin.xingtu.creators.lookup or the creator search)", "星图达人 ID（用 douyin.xingtu.creators.lookup 从抖音账号换，或者从达人搜索里拿）", True),
+        ],
     },
     {
         "name": "douyin_index_keywords_history",
@@ -129,9 +137,10 @@ ENDPOINT_TOOLS = [
         "en_desc": "Query daily Ocean Engine (Douyin) keyword search & content index history.",
         "zh_desc": "查询巨量算数关键词历史热度指数趋势。",
         "params": [
-            ("keywords", "Keywords (comma-separated)", "关键词（逗号分隔）", True),
-            ("start_date", "Start date (YYYY-MM-DD)", "开始日期", False),
-            ("end_date", "End date (YYYY-MM-DD)", "结束日期", False),
+            ("keywords", "Up to five keywords, separated by commas", "关键词，最多 5 个，用逗号隔开", True),
+            ("start_date", "Start date, YYYYMMDD or YYYY-MM-DD; defaults to the last 30 days", "开始日期，YYYYMMDD 或 YYYY-MM-DD；不传就是最近 30 天", False),
+            ("end_date", "End date, default yesterday", "结束日期，默认昨天", False),
+            ("region", "Only these provinces, comma separated; nationwide by default", "只看这些省份，逗号隔开，例如 北京,上海；不传是全国", False),
         ],
     },
     {
@@ -142,7 +151,7 @@ ENDPOINT_TOOLS = [
         "en_desc": "List historical published articles of a WeChat Official Account.",
         "zh_desc": "获取微信公众号历史群发文章列表。",
         "params": [
-            ("id", "Official Account ID / biz / name", "公众号 ID / biz / 名称", True),
+            ("id", "The gh_… ID or the WeChat ID", "公众号原始 ID（gh_ 开头）或微信号", True),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -153,7 +162,9 @@ ENDPOINT_TOOLS = [
         "zh_label": "微信公众号：文章正文提取",
         "en_desc": "Extract full article text, author, publish time, and images from a mp.weixin.qq.com URL.",
         "zh_desc": "根据 mp.weixin.qq.com 链接提取公众号文章正文、作者与发布时间。",
-        "params": [("url", "WeChat article URL", "公众号文章链接", True)],
+        "params": [
+            ("url", "Article link (mp.weixin.qq.com/s/…)", "文章链接（mp.weixin.qq.com/s/…）", True),
+        ],
     },
     {
         "name": "wechat_mp_articles_stats",
@@ -162,7 +173,9 @@ ENDPOINT_TOOLS = [
         "zh_label": "微信公众号：阅读点赞在看数据",
         "en_desc": "Fetch read count, likes, wows, shares, and comment counts for a WeChat article.",
         "zh_desc": "查询微信公众号文章阅读数、点赞、在看、分享与评论数。",
-        "params": [("url", "WeChat article URL", "公众号文章链接", True)],
+        "params": [
+            ("url", "Article link", "文章链接", True),
+        ],
     },
     {
         "name": "wechat_channels_videos_search",
@@ -172,7 +185,10 @@ ENDPOINT_TOOLS = [
         "en_desc": "Search public WeChat Channels short videos by keyword.",
         "zh_desc": "按关键词搜索微信视频号公开视频。",
         "params": [
-            ("keyword", "Keyword", "关键词", True),
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "relevance, latest or hot", "relevance 相关、latest 最新、hot 最热", False),
+            ("time", "Published within: any, day, week or half_year", "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内", False),
+            ("duration", "Length: all, short (under 5 min), medium (5–10 min) or long (20 min+)", "时长：all 不限、short 5 分钟内、medium 5–10 分钟、long 20 分钟以上", False),
             ("cursor", "Pagination cursor", "翻页游标", False),
         ],
     },
@@ -183,7 +199,279 @@ ENDPOINT_TOOLS = [
         "zh_label": "YouTube：提取视频字幕",
         "en_desc": "Extract timestamped transcript text from a public YouTube video.",
         "zh_desc": "提取公开 YouTube 视频带时间戳字幕文本。",
-        "params": [("id", "YouTube video ID or URL", "YouTube 视频 ID 或链接", True)],
+        "params": [
+            ("id", "Video ID (the 11 characters after v=)", "视频 ID（链接 v= 后面的 11 位）", False),
+            ("url", "Video or post link", "视频或帖子链接", False),
+            ("language", "Caption language, a two-letter code such as en, zh or ja; the default track if left out", "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕", False),
+        ],
+    },
+    {
+        "name": "tiktok_videos_search",
+        "endpoint": "tiktok.videos.search",
+        "en_label": "TikTok: Search Videos",
+        "zh_label": "TikTok：搜索视频",
+        "en_desc": "Search public TikTok videos by keyword, by relevance or most liked, within a time range and region.",
+        "zh_desc": "按关键词搜索 TikTok 视频，可按相关度或点赞排序，限定时间和地区。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "Order: relevance or likes", "排序：relevance 相关度、likes 最多点赞", False),
+            ("time", "Published within: any, day, week, month, quarter or half_year", "发布时间：any 不限、day 一天内、week 一周内、month 一个月内、quarter 三个月内、half_year 半年内", False),
+            ("region", "Region as a two-letter country code, such as US, GB or JP", "地区，两位国家代码，例如 US、GB、JP", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "tiktok_videos_comments_list",
+        "endpoint": "tiktok.videos.comments.list",
+        "en_label": "TikTok: List Video Comments",
+        "zh_label": "TikTok：视频评论列表",
+        "en_desc": "List public comments on a TikTok video: text, time, commenter, likes, and reply count.",
+        "zh_desc": "拉取 TikTok 视频评论：内容、时间、评论者、点赞数和回复数。",
+        "params": [
+            ("id", "Video ID", "视频 ID", True),
+            ("limit", "Items per page, default 20, at most 50", "每页条数，默认 20，最多 50", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "tiktok_users_videos_list",
+        "endpoint": "tiktok.users.videos.list",
+        "en_label": "TikTok: List Account Videos",
+        "zh_label": "TikTok：账号作品列表",
+        "en_desc": "List the public videos of a TikTok account, newest first.",
+        "zh_desc": "获取 TikTok 账号发布的视频，从新到旧。",
+        "params": [
+            ("id", "Username (without the @)", "用户名（不带 @）", True),
+            ("limit", "Items per page, default 20, at most 30", "每页条数，默认 20，最多 30", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "tiktok_videos_transcript_get",
+        "endpoint": "tiktok.videos.transcript.get",
+        "en_label": "TikTok: Get Video Transcript",
+        "zh_label": "TikTok：提取视频字幕",
+        "en_desc": "Get what is said in a TikTok video as full text and timed segments.",
+        "zh_desc": "提取 TikTok 视频的口播全文和带时间的分段。",
+        "params": [
+            ("url", "Video link with the author handle (tiktok.com/@user/video/number; the url in video results)", "视频链接（要带作者用户名，例如 tiktok.com/@用户名/video/数字；视频详情和搜索结果里的 url 就是）", True),
+            ("language", "Caption language, a two-letter code such as en, zh or ja; the default track if left out", "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕", False),
+        ],
+    },
+    {
+        "name": "youtube_videos_search",
+        "endpoint": "youtube.videos.search",
+        "en_label": "YouTube: Search Videos",
+        "zh_label": "YouTube：搜索视频",
+        "en_desc": "Search public YouTube videos by keyword, upload time, language, and country.",
+        "zh_desc": "按关键词搜索 YouTube 视频，可限定上传时间、语言和国家。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("time", "Uploaded within: hour, today, week, month or year", "上传时间：hour 一小时内、today 今天、week 本周、month 本月、year 今年", False),
+            ("country", "Country as a two-letter code, such as US or GB", "国家，两位代码，例如 US、GB", False),
+            ("language", "Language code, such as en or ja", "语言代码，例如 en、ja", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "youtube_videos_comments_list",
+        "endpoint": "youtube.videos.comments.list",
+        "en_label": "YouTube: List Video Comments",
+        "zh_label": "YouTube：视频评论列表",
+        "en_desc": "List public comments on a YouTube video, top or newest first.",
+        "zh_desc": "拉取 YouTube 视频评论，可按热门或最新排序。",
+        "params": [
+            ("id", "Video ID", "视频 ID", True),
+            ("sort", "Order: top or newest", "排序：top 热门、newest 最新", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "instagram_reels_search",
+        "endpoint": "instagram.reels.search",
+        "en_label": "Instagram: Search Reels",
+        "zh_label": "Instagram：搜索 Reels",
+        "en_desc": "Search public Instagram reels by keyword, with plays, likes, comments, and shares.",
+        "zh_desc": "按关键词搜索 Instagram Reels，带播放、点赞、评论和分享数。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "instagram_users_posts_list",
+        "endpoint": "instagram.users.posts.list",
+        "en_label": "Instagram: List Account Posts",
+        "zh_label": "Instagram：账号帖子列表",
+        "en_desc": "List the public posts and reels of an Instagram account, newest first.",
+        "zh_desc": "获取 Instagram 账号发布的帖子和 Reels，从新到旧。",
+        "params": [
+            ("id", "Username (without the @), or the numeric user ID", "用户名（不带 @），也可以传数字用户 ID", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "x_posts_search",
+        "endpoint": "x.posts.search",
+        "en_label": "X (Twitter): Search Posts",
+        "zh_label": "X（推特）：搜索帖子",
+        "en_desc": "Search public X (Twitter) posts by keyword, top or latest, with engagement counts.",
+        "zh_desc": "按关键词搜索 X（推特）帖子，可看热门或最新，带互动数。",
+        "params": [
+            ("keyword", "Search query; X advanced search works, such as from:NASA or \"exact phrase\"", "搜索词，支持 X 的高级搜索写法，例如 from:NASA、\"exact phrase\"", True),
+            ("sort", "Order: top or latest", "排序：top 热门、latest 最新", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "x_users_posts_list",
+        "endpoint": "x.users.posts.list",
+        "en_label": "X (Twitter): List Account Posts",
+        "zh_label": "X（推特）：账号帖子列表",
+        "en_desc": "List the public posts of an X (Twitter) account, newest first.",
+        "zh_desc": "获取 X（推特）账号发布的帖子，从新到旧。",
+        "params": [
+            ("id", "Username (without the @)", "用户名（不带 @）", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "reddit_posts_search",
+        "endpoint": "reddit.posts.search",
+        "en_label": "Reddit: Search Posts",
+        "zh_label": "Reddit：搜索帖子",
+        "en_desc": "Search public posts across Reddit by keyword, with score, comment count, and subreddit.",
+        "zh_desc": "全站搜索 Reddit 帖子，带得分、评论数和所在版块。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "Sort: relevance, hot, top, new or comments", "排序：relevance 相关、hot 热门、top 得分最高、new 最新、comments 评论最多", False),
+            ("time", "Posted within: all, year, month, week, day or hour", "发布时间范围：all 不限、year、month、week、day、hour", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "reddit_posts_comments_list",
+        "endpoint": "reddit.posts.comments.list",
+        "en_label": "Reddit: List Post Comments",
+        "zh_label": "Reddit：帖子评论列表",
+        "en_desc": "List top-level comments under a Reddit post: text, time, author, and score.",
+        "zh_desc": "拉取 Reddit 帖子的一级评论：内容、时间、作者和得分。",
+        "params": [
+            ("url", "Post link", "帖子链接", False),
+            ("id", "Post ID", "帖子 ID", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "wechat_mp_articles_search",
+        "endpoint": "wechat_mp.articles.search",
+        "en_label": "WeChat MP: Search Articles",
+        "zh_label": "微信公众号：搜索文章",
+        "en_desc": "Search WeChat Official Account articles by keyword, sorted by relevance, latest, or hottest.",
+        "zh_desc": "按关键词搜索公众号文章，可按相关、最新、最热排序，限定发布时间。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "relevance, latest or hot", "relevance 相关、latest 最新、hot 最热", False),
+            ("time", "Published within: any, day, week or half_year", "发布时间：any 不限、day 一天内、week 一周内、half_year 半年内", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "wechat_accounts_search",
+        "endpoint": "wechat.accounts.search",
+        "en_label": "WeChat: Search Accounts",
+        "zh_label": "微信：搜索公众号与视频号",
+        "en_desc": "Find WeChat Official Accounts, Channels accounts, and mini programs by keyword.",
+        "zh_desc": "按关键词查找公众号、服务号、视频号和小程序。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("type", "all, official (Official and service accounts), channels or miniprogram", "all 全部、official 公众号和服务号、channels 视频号、miniprogram 小程序", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "douyin_users_search",
+        "endpoint": "douyin.users.search",
+        "en_label": "Douyin: Search Accounts",
+        "zh_label": "抖音：搜索账号",
+        "en_desc": "Find Douyin accounts by keyword, with sec_user_id, followers, likes, and video count.",
+        "zh_desc": "按关键词查找抖音账号，返回 sec_user_id、粉丝、获赞和作品数。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "douyin_users_videos_list",
+        "endpoint": "douyin.users.videos.list",
+        "en_label": "Douyin: List Account Videos",
+        "zh_label": "抖音：账号作品列表",
+        "en_desc": "List the public videos of a Douyin account, newest first.",
+        "zh_desc": "获取抖音账号发布的作品，从新到旧。",
+        "params": [
+            ("id", "The sec_user_id", "账号的 sec_user_id", True),
+            ("limit", "Items per page, default 20, at most 30", "每页条数，默认 20，最多 30", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "douyin_videos_get",
+        "endpoint": "douyin.videos.get",
+        "en_label": "Douyin: Get Video Detail",
+        "zh_label": "抖音：视频详情",
+        "en_desc": "Fetch caption, hashtags, author, and play, like, comment, share, and save counts for one Douyin video.",
+        "zh_desc": "获取单条抖音视频的文案、话题、作者，以及播放、点赞、评论、分享、收藏数。",
+        "params": [
+            ("id", "Video ID (the number after /video/)", "作品 ID（视频链接 /video/ 后面的数字）", True),
+        ],
+    },
+    {
+        "name": "weibo_posts_search",
+        "endpoint": "weibo.posts.search",
+        "en_label": "Weibo: Search Posts",
+        "zh_label": "微博：搜索微博",
+        "en_desc": "Search the latest public Weibo posts by keyword.",
+        "zh_desc": "按关键词搜索最新微博。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "weibo_trends_list",
+        "endpoint": "weibo.trends.list",
+        "en_label": "Weibo: Trending Searches",
+        "zh_label": "微博：热搜榜",
+        "en_desc": "Get the current Weibo trending searches with rank, heat, and label, overall or by category.",
+        "zh_desc": "获取微博实时热搜榜，带排名、热度和标签，可按分类查看。",
+        "params": [
+            ("category", "Category: realtime, social, entertainment, tech, life, sports or games", "分类：realtime 实时热搜、social 社会、entertainment 文娱、tech 科技、life 生活、sports 体育、games 游戏", False),
+        ],
+    },
+    {
+        "name": "bilibili_videos_search",
+        "endpoint": "bilibili.videos.search",
+        "en_label": "Bilibili: Search Videos",
+        "zh_label": "B站：搜索视频",
+        "en_desc": "Search public Bilibili videos by keyword, by relevance, plays, or newest.",
+        "zh_desc": "按关键词搜索 B站视频，可按综合、播放量、最新排序。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("sort", "Order: general, plays or latest", "排序：general 综合、plays 最多播放、latest 最新", False),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
+    },
+    {
+        "name": "zhihu_posts_search",
+        "endpoint": "zhihu.posts.search",
+        "en_label": "Zhihu: Search Answers & Articles",
+        "zh_label": "知乎：搜索回答与文章",
+        "en_desc": "Search public Zhihu answers and articles by keyword, with upvotes and comment counts.",
+        "zh_desc": "按关键词搜索知乎回答和文章，带赞同数和评论数。",
+        "params": [
+            ("keyword", "Search keyword", "搜索关键词", True),
+            ("cursor", "Pagination cursor", "翻页游标", False),
+        ],
     },
 ]
 
@@ -413,16 +701,16 @@ class CallEndpointTool(base.FeedMCPTool):
   author: feedmcp
   name: feedmcp
   label:
-    en_US: FeedMCP Social & Market Data
-    zh_Hans: FeedMCP 社媒与内容数据
+    en_US: "FeedMCP: TikTok, YouTube, X & RedNote Data"
+    zh_Hans: "FeedMCP 小红书、抖音、公众号、TikTok 数据"
   description:
-    en_US: Public posts, comments, creators, ad libraries, and trends across 21 global and Chinese platforms. Pay per call; failed calls are free.
-    zh_Hans: 小红书、抖音、微信公众号/视频号、微博、B站、知乎、快手及 TikTok、YouTube、X 等 21 个平台的公开数据接口。按次计费，失败不收费。
+    en_US: Search posts and videos, then read comments, transcripts, and trends on TikTok, YouTube, Instagram, X, Reddit, Xiaohongshu, Douyin, WeChat, and more. Pay per call; failed calls are free.
+    zh_Hans: 小红书、抖音、公众号、视频号、微博、B站、知乎、快手，以及 TikTok、YouTube、Instagram、X、Reddit 等 21 个平台的公开数据。按次计费，失败不收费。
   icon: icon.png
   tags:
     - social
     - search
-    - business
+    - videos
 credentials_for_provider:
   api_key:
     type: secret-input
@@ -436,7 +724,7 @@ credentials_for_provider:
     help:
       en_US: Create an API key in the FeedMCP console ($0.10 free trial, no card required).
       zh_Hans: 在 FeedMCP 控制台创建 Key（邮箱注册即送 $0.10 试用金，无需绑卡）。
-    url: https://feedmcp.com/console/keys/?utm_source=dify
+    url: https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin
 tools:
 {tools_block}
 extra:

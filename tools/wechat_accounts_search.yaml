@@ -1,0 +1,48 @@
+identity:
+  name: wechat_accounts_search
+  author: feedmcp
+  label:
+    en_US: "WeChat: Search Accounts"
+    zh_Hans: "微信：搜索公众号与视频号"
+description:
+  human:
+    en_US: "Find WeChat Official Accounts, Channels accounts, and mini programs by keyword. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词查找公众号、服务号、视频号和小程序。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Find WeChat Official Accounts, Channels accounts, and mini programs by keyword. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: type
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "all, official (Official and service accounts), channels or miniprogram"
+      zh_Hans: "all 全部、official 公众号和服务号、channels 视频号、miniprogram 小程序"
+    human_description:
+      en_US: "all, official (Official and service accounts), channels or miniprogram"
+      zh_Hans: "all 全部、official 公众号和服务号、channels 视频号、miniprogram 小程序"
+    llm_description: "all, official (Official and service accounts), channels or miniprogram"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/wechat_accounts_search.py

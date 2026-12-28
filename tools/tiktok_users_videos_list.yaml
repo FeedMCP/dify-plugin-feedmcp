@@ -1,0 +1,48 @@
+identity:
+  name: tiktok_users_videos_list
+  author: feedmcp
+  label:
+    en_US: "TikTok: List Account Videos"
+    zh_Hans: "TikTok：账号作品列表"
+description:
+  human:
+    en_US: "List the public videos of a TikTok account, newest first. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "获取 TikTok 账号发布的视频，从新到旧。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "List the public videos of a TikTok account, newest first. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Username (without the @)"
+      zh_Hans: "用户名（不带 @）"
+    human_description:
+      en_US: "Username (without the @)"
+      zh_Hans: "用户名（不带 @）"
+    llm_description: "Username (without the @)"
+  - name: limit
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Items per page, default 20, at most 30"
+      zh_Hans: "每页条数，默认 20，最多 30"
+    human_description:
+      en_US: "Items per page, default 20, at most 30"
+      zh_Hans: "每页条数，默认 20，最多 30"
+    llm_description: "Items per page, default 20, at most 30"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/tiktok_users_videos_list.py

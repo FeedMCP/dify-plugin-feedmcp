@@ -4,4 +4,4 @@ from tools import base
 
 class XiaohongshuNotesCommentsListTool(base.FeedMCPTool):
     endpoint_id = 'xiaohongshu.notes.comments.list'
-    param_keys = ('id', 'cursor')
+    param_keys = ('id', 'url', 'sort', 'cursor')

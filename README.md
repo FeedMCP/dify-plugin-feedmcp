@@ -1,28 +1,50 @@
-# FeedMCP Dify Plugin
+# FeedMCP: TikTok, YouTube, X & RedNote Data
 
-Official Dify 1.0+ tool plugin for **FeedMCP** — query read-only public social media, creator marketing, ad library, and search trend data across **21 global and Chinese platforms** with a single API key.
+Search and read public data from **TikTok, YouTube, Instagram, X (Twitter), Reddit, Xiaohongshu (RedNote), Douyin, WeChat, Weibo, Bilibili, Zhihu** and more in Dify workflows, chatflows, and agents. One API key covers 21 platforms.
 
-> [Simplified Chinese README](./readme/README_zh_Hans.md) · [Documentation](https://feedmcp.com/docs/?utm_source=dify) · [Get an API Key ($0.10 free trial)](https://feedmcp.com/console/keys/?utm_source=dify) · [Source Repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
+> [Get an API key ($0.10 free trial, no card)](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin) · [Documentation](https://feedmcp.com/docs/?utm_source=dify&utm_medium=plugin) · [Simplified Chinese README](./readme/README_zh_Hans.md) · [Source repository](https://github.com/FeedMCP/dify-plugin-feedmcp)
 
-## Features
+## Set up in 3 steps
 
-- **17 Ready-to-Use Tools**:
-  - **Free discovery**: `find_endpoint` searches all FeedMCP endpoints and their current per-call USD prices by natural-language query.
-  - **Universal caller**: `call_endpoint` invokes any FeedMCP endpoint by dotted ID with JSON parameters and optional `max_price` guardrails.
-  - **Dedicated platform tools**: Xiaohongshu (RedNote) notes/comments/PGY creators & keyword metrics, Douyin videos/comments/trends/Xingtu rates/Ocean Engine Index, WeChat Official Accounts articles/full text/read & like stats, WeChat Channels search, and YouTube transcripts.
-- **No Platform Account Logins or Cookies**: Read-only public data returned in a uniform JSON envelope (`data`, `page.next_cursor`, `meta.billing`, `request_id`).
-- **Pay Per Call**: Failed calls are never charged. Look up current prices with the free `find_endpoint` tool or on the [pricing page](https://feedmcp.com/pricing/?utm_source=dify). When an endpoint falls back to a backup route, the call may cost one of the `backup_tiers` prices that `find_endpoint` lists; set `max_price` in `call_endpoint` to cap a call. New accounts include `$0.10` free trial credit (no card required).
+1. Create an API key (`fmk_live_...`) in the [FeedMCP console](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin). New accounts get $0.10 of trial credit.
+2. Install this plugin from the Dify Marketplace.
+3. Open the plugin, click **Authorize**, and paste the key. Dify checks it with a free request.
 
-## Setup & Credentials
+## What you can build
 
-1. Create a FeedMCP API key (`fmk_live_...`) at [feedmcp.com/console/keys](https://feedmcp.com/console/keys/?utm_source=dify).
-2. Install the plugin in Dify from the Dify Marketplace or by uploading the latest `.difypkg` from [GitHub Releases](https://github.com/FeedMCP/dify-plugin-feedmcp/releases).
-3. Enter your FeedMCP API key in the plugin provider configuration. Dify validates credentials against the free `GET https://api.feedmcp.com/v1/me` endpoint.
+- **Comment analysis**: search TikTok videos or Xiaohongshu notes, read the comments, and let an LLM summarize complaints and buying signals.
+- **Competitor and brand monitoring**: search X, Reddit, Weibo, or WeChat articles for a brand name every day and send a digest.
+- **Content research**: collect top videos on a topic, read their transcripts, and draft new angles.
+- **Creator research**: list an account's recent posts and compare engagement, or look up Xiaohongshu PGY creators and Douyin Xingtu rates.
+
+## Tools
+
+| Platform | Tools |
+| --- | --- |
+| TikTok | Search videos, video comments, account videos, transcripts |
+| YouTube | Search videos, video comments, transcripts |
+| Instagram | Search reels, account posts |
+| X (Twitter) | Search posts, account posts |
+| Reddit | Search posts, post comments |
+| Xiaohongshu (RedNote) | Search notes, note detail, comments, PGY creators, PGY keyword metrics |
+| Douyin | Search videos, video detail, comments, search accounts, account videos, trends, Xingtu rates, Ocean Engine keyword index |
+| WeChat | Search articles, account articles, full text, read and like counts, search accounts, search Channels videos |
+| Weibo, Bilibili, Zhihu | Weibo post search and trending searches, Bilibili video search, Zhihu search |
+| All platforms | `find_endpoint` finds any FeedMCP endpoint and its current price for free; `call_endpoint` calls it |
+
+Kuaishou, Threads, LinkedIn, Facebook, Pinterest, Telegram, and the Meta and Google ad libraries are available through `call_endpoint`.
+
+## Billing
+
+- Pay per call. Failed calls are never charged. Each page of a list is one call.
+- Check the current price with the free `find_endpoint` tool or on the [pricing page](https://feedmcp.com/pricing/?utm_source=dify&utm_medium=plugin).
+- When an endpoint falls back to a backup route, the call may cost one of the `backup_tiers` prices that `find_endpoint` lists. Set `max_price` in `call_endpoint` to cap a call.
 
 ## Connection & Privacy
 
-- All API calls connect over HTTPS exclusively to `https://api.feedmcp.com`.
+- The plugin only connects to `https://api.feedmcp.com` over HTTPS, reads public data, and never asks for your social media accounts.
 - See [`PRIVACY.md`](./PRIVACY.md) and [https://feedmcp.com/privacy/](https://feedmcp.com/privacy/).
+- Questions: support@feedmcp.com
 
 ## License
 

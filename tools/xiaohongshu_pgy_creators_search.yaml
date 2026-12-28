@@ -26,12 +26,12 @@ parameters:
     required: false
     form: llm
     label:
-      en_US: "Match by (content/name)"
-      zh_Hans: "匹配方式（content/name）"
+      en_US: "content (match their notes) or name"
+      zh_Hans: "content 按笔记内容找、name 按昵称找"
     human_description:
-      en_US: "Match by (content/name)"
-      zh_Hans: "匹配方式（content/name）"
-    llm_description: "Match by (content/name)"
+      en_US: "content (match their notes) or name"
+      zh_Hans: "content 按笔记内容找、name 按昵称找"
+    llm_description: "content (match their notes) or name"
   - name: cursor
     type: string
     required: false

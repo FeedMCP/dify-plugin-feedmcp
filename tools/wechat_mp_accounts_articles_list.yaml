@@ -15,12 +15,12 @@ parameters:
     required: true
     form: llm
     label:
-      en_US: "Official Account ID / biz / name"
-      zh_Hans: "公众号 ID / biz / 名称"
+      en_US: "The gh_… ID or the WeChat ID"
+      zh_Hans: "公众号原始 ID（gh_ 开头）或微信号"
     human_description:
-      en_US: "Official Account ID / biz / name"
-      zh_Hans: "公众号 ID / biz / 名称"
-    llm_description: "Official Account ID / biz / name"
+      en_US: "The gh_… ID or the WeChat ID"
+      zh_Hans: "公众号原始 ID（gh_ 开头）或微信号"
+    llm_description: "The gh_… ID or the WeChat ID"
   - name: cursor
     type: string
     required: false

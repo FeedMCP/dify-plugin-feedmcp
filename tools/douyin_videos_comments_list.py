@@ -4,4 +4,4 @@ from tools import base
 
 class DouyinVideosCommentsListTool(base.FeedMCPTool):
     endpoint_id = 'douyin.videos.comments.list'
-    param_keys = ('id', 'cursor')
+    param_keys = ('id', 'limit', 'cursor')

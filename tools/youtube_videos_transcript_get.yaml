@@ -12,15 +12,37 @@ description:
 parameters:
   - name: id
     type: string
-    required: true
+    required: false
     form: llm
     label:
-      en_US: "YouTube video ID or URL"
-      zh_Hans: "YouTube 视频 ID 或链接"
+      en_US: "Video ID (the 11 characters after v=)"
+      zh_Hans: "视频 ID（链接 v= 后面的 11 位）"
     human_description:
-      en_US: "YouTube video ID or URL"
-      zh_Hans: "YouTube 视频 ID 或链接"
-    llm_description: "YouTube video ID or URL"
+      en_US: "Video ID (the 11 characters after v=)"
+      zh_Hans: "视频 ID（链接 v= 后面的 11 位）"
+    llm_description: "Video ID (the 11 characters after v=)"
+  - name: url
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Video or post link"
+      zh_Hans: "视频或帖子链接"
+    human_description:
+      en_US: "Video or post link"
+      zh_Hans: "视频或帖子链接"
+    llm_description: "Video or post link"
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
+      zh_Hans: "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕"
+    human_description:
+      en_US: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
+      zh_Hans: "要哪种语言的字幕，两位语言代码，例如 en、zh、ja；不传就用视频的默认字幕"
+    llm_description: "Caption language, a two-letter code such as en, zh or ja; the default track if left out"
 extra:
   python:
     source: tools/youtube_videos_transcript_get.py

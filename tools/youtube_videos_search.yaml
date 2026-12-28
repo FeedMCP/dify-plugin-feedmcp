@@ -1,0 +1,70 @@
+identity:
+  name: youtube_videos_search
+  author: feedmcp
+  label:
+    en_US: "YouTube: Search Videos"
+    zh_Hans: "YouTube：搜索视频"
+description:
+  human:
+    en_US: "Search public YouTube videos by keyword, upload time, language, and country. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索 YouTube 视频，可限定上传时间、语言和国家。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public YouTube videos by keyword, upload time, language, and country. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: time
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Uploaded within: hour, today, week, month or year"
+      zh_Hans: "上传时间：hour 一小时内、today 今天、week 本周、month 本月、year 今年"
+    human_description:
+      en_US: "Uploaded within: hour, today, week, month or year"
+      zh_Hans: "上传时间：hour 一小时内、today 今天、week 本周、month 本月、year 今年"
+    llm_description: "Uploaded within: hour, today, week, month or year"
+  - name: country
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Country as a two-letter code, such as US or GB"
+      zh_Hans: "国家，两位代码，例如 US、GB"
+    human_description:
+      en_US: "Country as a two-letter code, such as US or GB"
+      zh_Hans: "国家，两位代码，例如 US、GB"
+    llm_description: "Country as a two-letter code, such as US or GB"
+  - name: language
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Language code, such as en or ja"
+      zh_Hans: "语言代码，例如 en、ja"
+    human_description:
+      en_US: "Language code, such as en or ja"
+      zh_Hans: "语言代码，例如 en、ja"
+    llm_description: "Language code, such as en or ja"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/youtube_videos_search.py

@@ -1,0 +1,48 @@
+identity:
+  name: bilibili_videos_search
+  author: feedmcp
+  label:
+    en_US: "Bilibili: Search Videos"
+    zh_Hans: "B站：搜索视频"
+description:
+  human:
+    en_US: "Search public Bilibili videos by keyword, by relevance, plays, or newest. Billed per call; look up the current price with the free find_endpoint tool."
+    zh_Hans: "按关键词搜索 B站视频，可按综合、播放量、最新排序。按次计费，当前单价可用免费的 find_endpoint 工具查询。"
+  llm: "Search public Bilibili videos by keyword, by relevance, plays, or newest. Billed per call; look up the current price with the free find_endpoint tool."
+parameters:
+  - name: keyword
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    human_description:
+      en_US: "Search keyword"
+      zh_Hans: "搜索关键词"
+    llm_description: "Search keyword"
+  - name: sort
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Order: general, plays or latest"
+      zh_Hans: "排序：general 综合、plays 最多播放、latest 最新"
+    human_description:
+      en_US: "Order: general, plays or latest"
+      zh_Hans: "排序：general 综合、plays 最多播放、latest 最新"
+    llm_description: "Order: general, plays or latest"
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    human_description:
+      en_US: "Pagination cursor"
+      zh_Hans: "翻页游标"
+    llm_description: "Pagination cursor"
+extra:
+  python:
+    source: tools/bilibili_videos_search.py
