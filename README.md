@@ -1,6 +1,6 @@
-# FeedMCP: TikTok, YouTube, X & RedNote Data
+# FeedMCP: RedNote, Douyin, WeChat & TikTok
 
-Search and read public data from **TikTok, YouTube, Instagram, X (Twitter), Reddit, Xiaohongshu (RedNote), Douyin, WeChat, Weibo, Bilibili, Zhihu** and more in Dify workflows, chatflows, and agents. One API key covers 21 platforms.
+Search and read public data from **Xiaohongshu (RedNote), Douyin, WeChat, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, Instagram, X (Twitter), Reddit** and more in Dify workflows, chatflows, and agents. One API key covers 21 platforms.
 
 > [Get an API key ($0.10 free trial, no card)](https://feedmcp.com/console/keys/?utm_source=dify&utm_medium=plugin) · [Documentation](https://feedmcp.com/docs/?utm_source=dify&utm_medium=plugin)
 
@@ -12,24 +12,24 @@ Search and read public data from **TikTok, YouTube, Instagram, X (Twitter), Redd
 
 ## What you can build
 
-- **Comment analysis**: search TikTok videos or Xiaohongshu notes, read the comments, and let an LLM summarize complaints and buying signals.
-- **Competitor and brand monitoring**: search X, Reddit, Weibo, or WeChat articles for a brand name every day and send a digest.
+- **Comment analysis**: search Xiaohongshu notes, Douyin videos, or TikTok videos, read the comments, and let an LLM summarize complaints and buying signals.
+- **Competitor and brand monitoring**: search WeChat articles, Weibo, X, or Reddit for a brand name every day and send a digest.
 - **Content research**: collect top videos on a topic, read their transcripts, and draft new angles.
-- **Creator research**: list an account's recent posts and compare engagement, or look up Xiaohongshu PGY creators and Douyin Xingtu rates.
+- **Creator research**: look up Xiaohongshu PGY creators and Douyin Xingtu rates, or list an account's recent posts and compare engagement.
 
 ## Tools
 
 | Platform | Tools |
 | --- | --- |
+| Xiaohongshu (RedNote) | Search notes, note detail, comments, PGY creators, PGY keyword metrics |
+| Douyin | Search videos, video detail, comments, search accounts, account videos, trends, Xingtu rates, Ocean Engine keyword index |
+| WeChat | Search articles, account articles, full text, read and like counts, search accounts, search Channels videos |
+| Weibo, Bilibili, Zhihu | Weibo post search and trending searches, Bilibili video search, Zhihu search |
 | TikTok | Search videos, video comments, account videos, transcripts |
 | YouTube | Search videos, video comments, transcripts |
 | Instagram | Search reels, account posts |
 | X (Twitter) | Search posts, account posts |
 | Reddit | Search posts, post comments |
-| Xiaohongshu (RedNote) | Search notes, note detail, comments, PGY creators, PGY keyword metrics |
-| Douyin | Search videos, video detail, comments, search accounts, account videos, trends, Xingtu rates, Ocean Engine keyword index |
-| WeChat | Search articles, account articles, full text, read and like counts, search accounts, search Channels videos |
-| Weibo, Bilibili, Zhihu | Weibo post search and trending searches, Bilibili video search, Zhihu search |
 | All platforms | `find_endpoint` finds any FeedMCP endpoint and its current price for free; `call_endpoint` calls it |
 
 Kuaishou, Threads, LinkedIn, Facebook, Pinterest, Telegram, and the Meta and Google ad libraries are available through `call_endpoint`.
